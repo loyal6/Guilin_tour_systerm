@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Guilin Tourism Tfd Standard</title>
+<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;max-width:736px;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
+</head>
+<body>
+<iframe sandbox="allow-scripts" referrerpolicy="no-referrer" title="Guilin Tourism Tfd Standard" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;Guilin Tourism Tfd Standard&lt;/title&gt;
+&lt;style&gt;:root {
+  color-scheme: light dark;
+  background-color: var(--background) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: light-dark(rgb(255 255 255), rgb(24 24 24));
+  --foreground: light-dark(rgb(26 28 31), rgb(255 255 255));
+  --card: color-mix(in oklab, var(--foreground) 5%, transparent);
+  --card-foreground: var(--foreground);
+  --popover: light-dark(rgb(255 255 255), rgb(45 45 45));
+  --popover-foreground: var(--foreground);
+  --primary: light-dark(rgb(51 156 255), rgb(131 195 255));
+  --primary-foreground: light-dark(rgb(255 255 255), rgb(13 13 13));
+  --secondary: light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%));
+  --secondary-foreground: var(--foreground);
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: light-dark(
+    rgb(26 28 31 / 49.4%),
+    rgb(255 255 255 / 49.8%)
+  );
+  --accent: light-dark(rgb(229 242 255), rgb(13 39 63));
+  --accent-foreground: var(--primary);
+  --destructive: light-dark(rgb(226 85 7), rgb(255 133 73));
+  --border: light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%));
+  --input: light-dark(
+    rgb(26 28 31 / 11.8%),
+    color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+  );
+  --ring: light-dark(rgb(51 156 255), rgb(131 195 255 / 76%));
+  --font-size-base: 14px;
+  --viz-series-1: var(--primary);
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  --font-sans: -apple-system, system-ui, &quot;Segoe UI&quot;, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;,
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 430;
+  --font-weight-medium: 500;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --radius: 12.5px;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 1.6);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 17 17&#x27;%3E%3Cpath d=&#x27;M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z&#x27;/%3E%3C/svg%3E&quot;);
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+  --color-background-primary: var(--background);
+  --color-text-primary: var(--foreground);
+  --color-border-secondary: var(--border);
+}
+
+:root[data-theme=&quot;light&quot;] {
+  color-scheme: light;
+}
+
+:root[data-theme=&quot;dark&quot;] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html &gt; body {
+  margin: 0;
+  padding: 5px;
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-normal);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: pointer;
+  font-weight: var(--viz-font-weight-medium);
+  text-decoration: none;
+  text-underline-offset: 2px;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.3;
+}
+
+b,
+strong,
+th {
+  font-weight: var(--font-weight-medium);
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: superellipse(1.5);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: superellipse(1.5);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+#widget &gt; :not(.card) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--popover-foreground);
+  background: var(--popover);
+  box-shadow: none;
+  font-size: var(--font-size-tooltip);
+  line-height: var(--line-height-tooltip);
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.viz-badge {
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  color: var(--accent-foreground);
+  background: var(--accent);
+  font-weight: var(--font-weight-medium);
+}
+
+small,
+.text-small,
+.viz-badge {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls &gt; .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls &gt; .form-label &gt; :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+.btn {
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.btn-primary {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: padding-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: padding-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--foreground);
+  background: var(--secondary);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type=&quot;file&quot;] {
+  padding: 0;
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control[type=&quot;file&quot;]::file-selector-button {
+  min-height: 26px;
+  margin-right: 8px;
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+}
+
+.form-control[type=&quot;file&quot;]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type=&quot;color&quot;] {
+  width: 40px;
+  height: 28px;
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: superellipse(1.5);
+}
+
+textarea.form-control {
+  height: auto;
+  min-height: 72px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  margin: 0;
+  padding: 0 32px 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted-foreground) 50%),
+    linear-gradient(135deg, var(--muted-foreground) 50%, transparent 50%);
+  background-position:
+    calc(100% - 14px) 50%,
+    calc(100% - 10px) 50%;
+  background-repeat: no-repeat;
+  background-size: 4px 4px;
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-select:focus-visible {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-check {
+  display: flex;
+  min-height: 20px;
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+  border-color: var(--input);
+  border-radius: var(--radius-sm);
+  corner-shape: superellipse(1.5);
+  background-color: var(--secondary);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;]:checked {
+  border-color: var(--primary);
+  background-color: var(--primary);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: &quot;&quot;;
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+}
+
+.form-check-input[type=&quot;radio&quot;] {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-full);
+}
+
+.form-check-input[type=&quot;radio&quot;]:checked {
+  border: 2px solid var(--primary);
+  background:
+    radial-gradient(circle, var(--primary-foreground) 0 2.5px, transparent 3px),
+    var(--primary);
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+  box-shadow: var(--shadow-sm);
+  content: &quot;&quot;;
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--primary);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 28px;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  outline: none;
+  border: 0;
+  accent-color: var(--primary);
+  background: linear-gradient(
+      color-mix(in srgb, var(--foreground) 7%, transparent),
+      color-mix(in srgb, var(--foreground) 7%, transparent)
+    )
+    center / 100% 2px no-repeat;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+}
+
+.form-range:focus-visible::-webkit-slider-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range::-moz-range-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+    [aria-pressed=&quot;true&quot;],
+    [aria-selected=&quot;true&quot;],
+    .is-selected
+  ) {
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+
+.btn.viz-tile:is([aria-pressed=&quot;true&quot;], [aria-selected=&quot;true&quot;], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#widget &gt; svg {
+  width: 100%;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html&gt;body{padding:0}&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div id=&quot;guilin-tourism-tfd-standard&quot; aria-label=&quot;桂林旅游系统标准变换流图&quot;&gt;
+  &lt;style&gt;
+    #guilin-tourism-tfd-standard { width: 100%; color: var(--foreground); }
+    #guilin-tourism-tfd-standard svg { display: block; width: 100%; height: auto; }
+    #guilin-tourism-tfd-standard .unit,
+    #guilin-tourism-tfd-standard .process,
+    #guilin-tourism-tfd-standard .collect,
+    #guilin-tourism-tfd-standard .form { fill: var(--background); stroke: var(--foreground); stroke-width: 1.8; }
+    #guilin-tourism-tfd-standard .store { fill: none; stroke: var(--foreground); stroke-width: 1.8; }
+    #guilin-tourism-tfd-standard .flow { fill: none; stroke: var(--foreground); stroke-width: 1.6; marker-end: url(#std-arrow); }
+    #guilin-tourism-tfd-standard .label { fill: var(--foreground); font-family: &quot;SimSun&quot;, &quot;Microsoft YaHei&quot;, sans-serif; font-size: 20px; font-weight: 400; text-anchor: middle; dominant-baseline: middle; }
+    #guilin-tourism-tfd-standard .sub { font-size: 16px; }
+    #guilin-tourism-tfd-standard .caption { fill: var(--foreground); font-family: &quot;SimSun&quot;, &quot;Microsoft YaHei&quot;, sans-serif; font-size: 18px; font-weight: 400; text-anchor: middle; }
+  &lt;/style&gt;
+  &lt;svg viewBox=&quot;0 0 1320 1540&quot; role=&quot;img&quot; aria-labelledby=&quot;std-title std-desc&quot;&gt;
+    &lt;title id=&quot;std-title&quot;&gt;桂林旅游系统 TFD&lt;/title&gt;
+    &lt;desc id=&quot;std-desc&quot;&gt;严格使用业务处理单位、业务处理、表格制作、数据收集、存储和业务流向六种基本符号绘制的桂林旅游系统变换流图。&lt;/desc&gt;
+    &lt;defs&gt;
+      &lt;marker id=&quot;std-arrow&quot; viewBox=&quot;0 0 10 10&quot; refX=&quot;9&quot; refY=&quot;5&quot; markerWidth=&quot;7&quot; markerHeight=&quot;7&quot; orient=&quot;auto&quot;&gt;&lt;path d=&quot;M0 0 L10 5 L0 10 Z&quot; fill=&quot;currentColor&quot;/&gt;&lt;/marker&gt;
+    &lt;/defs&gt;
+
+    &lt;!-- 业务处理单位 --&gt;
+    &lt;circle class=&quot;unit&quot; cx=&quot;78&quot; cy=&quot;164&quot; r=&quot;47&quot;/&gt;&lt;text class=&quot;label&quot; x=&quot;78&quot; y=&quot;164&quot;&gt;游客&lt;/text&gt;
+    &lt;circle class=&quot;unit&quot; cx=&quot;78&quot; cy=&quot;550&quot; r=&quot;56&quot;/&gt;&lt;text class=&quot;label&quot; x=&quot;78&quot; y=&quot;550&quot;&gt;注册用户&lt;/text&gt;
+    &lt;circle class=&quot;unit&quot; cx=&quot;78&quot; cy=&quot;1124&quot; r=&quot;47&quot;/&gt;&lt;text class=&quot;label&quot; x=&quot;78&quot; y=&quot;1124&quot;&gt;管理员&lt;/text&gt;
+    &lt;circle class=&quot;unit&quot; cx=&quot;1234&quot; cy=&quot;930&quot; r=&quot;47&quot;/&gt;&lt;text class=&quot;label&quot; x=&quot;1234&quot; y=&quot;930&quot;&gt;商家&lt;/text&gt;
+    &lt;circle class=&quot;unit&quot; cx=&quot;1230&quot; cy=&quot;430&quot; r=&quot;60&quot;/&gt;&lt;text class=&quot;label sub&quot; x=&quot;1230&quot; y=&quot;420&quot;&gt;第三方服务&lt;/text&gt;&lt;text class=&quot;label sub&quot; x=&quot;1230&quot; y=&quot;444&quot;&gt;天气／AI&lt;/text&gt;
+
+    &lt;!-- 数据收集：斜边框 --&gt;
+    &lt;path class=&quot;collect&quot; d=&quot;M166 105 L365 105 L365 167 L145 167 L145 126 Z&quot;/&gt;&lt;text class=&quot;label sub&quot; x=&quot;255&quot; y=&quot;136&quot;&gt;注册／登录资料&lt;/text&gt;
+    &lt;path class=&quot;collect&quot; d=&quot;M166 235 L365 235 L365 297 L145 297 L145 256 Z&quot;/&gt;&lt;text class=&quot;label sub&quot; x=&quot;255&quot; y=&quot;266&quot;&gt;旅游信息检索条件&lt;/text&gt;
+    &lt;path class=&quot;collect&quot; d=&quot;M166 454 L365 454 L365 516 L145 516 L145 475 Z&quot;/&gt;&lt;text class=&quot;label sub&quot; x=&quot;255&quot; y=&quot;485&quot;&gt;评论／收藏／攻略&lt;/text&gt;
+    &lt;path class=&quot;collect&quot; d=&quot;M166 608 L365 608 L365 670 L145 670 L145 629 Z&quot;/&gt;&lt;text class=&quot;label sub&quot; x=&quot;255&quot; y=&quot;639&quot;&gt;路线与日程需求&lt;/text&gt;
+    &lt;path class=&quot;collect&quot; d=&quot;M166 770 L365 770 L365 832 L145 832 L145 791 Z&quot;/&gt;&lt;text class=&quot;label sub&quot; x=&quot;255&quot; y=&quot;801&quot;&gt;门票／酒店预订信息&lt;/text&gt;
+    &lt;path class=&quot;collect&quot; d=&quot;M166 1058 L365 1058 L365 1120 L145 1120 L145 1079 Z&quot;/&gt;&lt;text class=&quot;label sub&quot; x=&quot;255&quot; y=&quot;1089&quot;&gt;后台管理操作&lt;/text&gt;
+    &lt;path class=&quot;collect&quot; d=&quot;M1014 850 L1185 850 L1185 912 L993 912 L993 871 Z&quot;/&gt;&lt;text class=&quot;label sub&quot; x=&quot;1089&quot; y=&quot;881&quot;&gt;酒店业务资料&lt;/text&gt;
+
+    &lt;!-- 业务处理：矩形 --&gt;
+    &lt;rect class=&quot;process&quot; x=&quot;430&quot; y=&quot;102&quot; width=&quot;250&quot; height=&quot;72&quot;/&gt;&lt;text class=&quot;label&quot; x=&quot;555&quot; y=&quot;128&quot;&gt;用户认证处理&lt;/text&gt;&lt;text class=&quot;label sub&quot; x=&quot;555&quot; y=&quot;153&quot;&gt;注册、登录、资料维护&lt;/text&gt;
+    &lt;rect class=&quot;process&quot; x=&quot;430&quot; y=&quot;226&quot; width=&quot;250&quot; height=&quot;80&quot;/&gt;&lt;text class=&quot;label&quot; x=&quot;555&quot; y=&quot;251&quot;&gt;旅游信息查询&lt;/text&gt;&lt;text class=&quot;label sub&quot; x=&quot;555&quot; y=&quot;278&quot;&gt;景点、攻略、地图、酒店、门票&lt;/text&gt;
+    &lt;rect class=&quot;process&quot; x=&quot;430&quot; y=&quot;444&quot; width=&quot;250&quot; height=&quot;82&quot;/&gt;&lt;text class=&quot;label&quot; x=&quot;555&quot; y=&quot;470&quot;&gt;互动信息处理&lt;/text&gt;&lt;text class=&quot;label sub&quot; x=&quot;555&quot; y=&quot;497&quot;&gt;评论、收藏、个人攻略&lt;/text&gt;
+    &lt;rect class=&quot;process&quot; x=&quot;430&quot; y=&quot;598&quot; width=&quot;250&quot; height=&quot;82&quot;/&gt;&lt;text class=&quot;label&quot; x=&quot;555&quot; y=&quot;624&quot;&gt;行程规划处理&lt;/text&gt;&lt;text class=&quot;label sub&quot; x=&quot;555&quot; y=&quot;651&quot;&gt;AI路线、保存修改、日程安排&lt;/text&gt;
+    &lt;rect class=&quot;process&quot; x=&quot;430&quot; y=&quot;754&quot; width=&quot;250&quot; height=&quot;94&quot;/&gt;&lt;text class=&quot;label&quot; x=&quot;555&quot; y=&quot;782&quot;&gt;预订支付处理&lt;/text&gt;&lt;text class=&quot;label sub&quot; x=&quot;555&quot; y=&quot;808&quot;&gt;门票下单与支付&lt;/text&gt;&lt;text class=&quot;label sub&quot; x=&quot;555&quot; y=&quot;831&quot;&gt;酒店订房与库存扣减&lt;/text&gt;
+    &lt;rect class=&quot;process&quot; x=&quot;430&quot; y=&quot;1040&quot; width=&quot;250&quot; height=&quot;98&quot;/&gt;&lt;text class=&quot;label&quot; x=&quot;555&quot; y=&quot;1068&quot;&gt;平台运营管理&lt;/text&gt;&lt;text class=&quot;label sub&quot; x=&quot;555&quot; y=&quot;1095&quot;&gt;用户、内容、评论、订单&lt;/text&gt;&lt;text class=&quot;label sub&quot; x=&quot;555&quot; y=&quot;1119&quot;&gt;分类与轮播维护&lt;/text&gt;
+    &lt;rect class=&quot;process&quot; x=&quot;430&quot; y=&quot;1220&quot; width=&quot;250&quot; height=&quot;76&quot;/&gt;&lt;text class=&quot;label&quot; x=&quot;555&quot; y=&quot;1247&quot;&gt;统计分析处理&lt;/text&gt;&lt;text class=&quot;label sub&quot; x=&quot;555&quot; y=&quot;1274&quot;&gt;运营总览与业务统计&lt;/text&gt;
+    &lt;rect class=&quot;process&quot; x=&quot;735&quot; y=&quot;840&quot; width=&quot;230&quot; height=&quot;90&quot;/&gt;&lt;text class=&quot;label&quot; x=&quot;850&quot; y=&quot;867&quot;&gt;商家酒店管理&lt;/text&gt;&lt;text class=&quot;label sub&quot; x=&quot;850&quot; y=&quot;893&quot;&gt;酒店、房型、库存&lt;/text&gt;&lt;text class=&quot;label sub&quot; x=&quot;850&quot; y=&quot;916&quot;&gt;订单状态处理&lt;/text&gt;
+
+    &lt;!-- 存储：开口框 --&gt;
+    &lt;path class=&quot;store&quot; d=&quot;M755 80 H1000 M755 80 V132 M755 132 H1000&quot;/&gt;&lt;text class=&quot;label sub&quot; x=&quot;875&quot; y=&quot;106&quot;&gt;用户库 user&lt;/text&gt;
+    &lt;path class=&quot;store&quot; d=&quot;M755 190 H1000 M755 190 V270 M755 270 H1000&quot;/&gt;&lt;text class=&quot;label sub&quot; x=&quot;875&quot; y=&quot;211&quot;&gt;旅游内容库&lt;/text&gt;&lt;text class=&quot;label sub&quot; x=&quot;875&quot; y=&quot;234&quot;&gt;scenic／category／banner&lt;/text&gt;&lt;text class=&quot;label sub&quot; x=&quot;875&quot; y=&quot;257&quot;&gt;guide／map_place&lt;/text&gt;
+    &lt;path class=&quot;store&quot; d=&quot;M755 350 H1000 M755 350 V408 M755 408 H1000&quot;/&gt;&lt;text class=&quot;label sub&quot; x=&quot;875&quot; y=&quot;372&quot;&gt;互动信息库&lt;/text&gt;&lt;text class=&quot;label sub&quot; x=&quot;875&quot; y=&quot;395&quot;&gt;comment／favorite&lt;/text&gt;
+    &lt;path class=&quot;store&quot; d=&quot;M755 530 H1000 M755 530 V602 M755 602 H1000&quot;/&gt;&lt;text class=&quot;label sub&quot; x=&quot;875&quot; y=&quot;550&quot;&gt;行程规划库&lt;/text&gt;&lt;text class=&quot;label sub&quot; x=&quot;875&quot; y=&quot;574&quot;&gt;route_plan／trip_schedule&lt;/text&gt;&lt;text class=&quot;label sub&quot; x=&quot;875&quot; y=&quot;594&quot;&gt;ai_chat&lt;/text&gt;
+    &lt;path class=&quot;store&quot; d=&quot;M755 650 H1000 M755 650 V708 M755 708 H1000&quot;/&gt;&lt;text class=&quot;label sub&quot; x=&quot;875&quot; y=&quot;672&quot;&gt;票务信息库&lt;/text&gt;&lt;text class=&quot;label sub&quot; x=&quot;875&quot; y=&quot;695&quot;&gt;ticket／ticket_order&lt;/text&gt;
+    &lt;path class=&quot;store&quot; d=&quot;M755 735 H1000 M755 735 V815 M755 815 H1000&quot;/&gt;&lt;text class=&quot;label sub&quot; x=&quot;875&quot; y=&quot;756&quot;&gt;酒店业务库&lt;/text&gt;&lt;text class=&quot;label sub&quot; x=&quot;875&quot; y=&quot;779&quot;&gt;hotel／hotel_room&lt;/text&gt;&lt;text class=&quot;label sub&quot; x=&quot;875&quot; y=&quot;802&quot;&gt;hotel_order&lt;/text&gt;
+    &lt;path class=&quot;store&quot; d=&quot;M755 1194 H1000 M755 1194 V1252 M755 1252 H1000&quot;/&gt;&lt;text class=&quot;label sub&quot; x=&quot;875&quot; y=&quot;1216&quot;&gt;综合业务数据&lt;/text&gt;&lt;text class=&quot;label sub&quot; x=&quot;875&quot; y=&quot;1239&quot;&gt;用户／内容／订单汇总&lt;/text&gt;
+
+    &lt;!-- 表格制作：波浪底框 --&gt;
+    &lt;path class=&quot;form&quot; d=&quot;M1035 170 H1205 V232 Q1163 216 1120 232 Q1078 248 1035 232 Z&quot;/&gt;&lt;text class=&quot;label sub&quot; x=&quot;1120&quot; y=&quot;198&quot;&gt;旅游信息列表／详情&lt;/text&gt;
+    &lt;path class=&quot;form&quot; d=&quot;M1035 332 H1205 V394 Q1163 378 1120 394 Q1078 410 1035 394 Z&quot;/&gt;&lt;text class=&quot;label sub&quot; x=&quot;1120&quot; y=&quot;360&quot;&gt;互动结果／个人清单&lt;/text&gt;
+    &lt;path class=&quot;form&quot; d=&quot;M1035 540 H1205 V602 Q1163 586 1120 602 Q1078 618 1035 602 Z&quot;/&gt;&lt;text class=&quot;label sub&quot; x=&quot;1120&quot; y=&quot;568&quot;&gt;智能路线／日程表&lt;/text&gt;
+    &lt;path class=&quot;form&quot; d=&quot;M1035 666 H1205 V728 Q1163 712 1120 728 Q1078 744 1035 728 Z&quot;/&gt;&lt;text class=&quot;label sub&quot; x=&quot;1120&quot; y=&quot;694&quot;&gt;订单／支付结果&lt;/text&gt;
+    &lt;path class=&quot;form&quot; d=&quot;M1035 1030 H1205 V1092 Q1163 1076 1120 1092 Q1078 1108 1035 1092 Z&quot;/&gt;&lt;text class=&quot;label sub&quot; x=&quot;1120&quot; y=&quot;1058&quot;&gt;后台管理报表&lt;/text&gt;
+    &lt;path class=&quot;form&quot; d=&quot;M1035 1205 H1205 V1267 Q1163 1251 1120 1267 Q1078 1283 1035 1267 Z&quot;/&gt;&lt;text class=&quot;label sub&quot; x=&quot;1120&quot; y=&quot;1233&quot;&gt;运营统计报表&lt;/text&gt;
+
+    &lt;!-- 业务流向 --&gt;
+    &lt;path class=&quot;flow&quot; d=&quot;M124 145 L145 137&quot;/&gt;&lt;path class=&quot;flow&quot; d=&quot;M365 137 H430&quot;/&gt;&lt;path class=&quot;flow&quot; d=&quot;M680 138 H755&quot;/&gt;&lt;path class=&quot;flow&quot; d=&quot;M755 104 H680&quot;/&gt;
+    &lt;path class=&quot;flow&quot; d=&quot;M116 190 C130 219 136 244 145 260&quot;/&gt;&lt;path class=&quot;flow&quot; d=&quot;M365 266 H430&quot;/&gt;&lt;path class=&quot;flow&quot; d=&quot;M680 266 H755&quot;/&gt;&lt;path class=&quot;flow&quot; d=&quot;M1000 230 H1035&quot;/&gt;&lt;path class=&quot;flow&quot; d=&quot;M1035 211 C922 315 804 320 680 290&quot;/&gt;
+    &lt;path class=&quot;flow&quot; d=&quot;M127 522 L145 497&quot;/&gt;&lt;path class=&quot;flow&quot; d=&quot;M365 485 H430&quot;/&gt;&lt;path class=&quot;flow&quot; d=&quot;M680 485 H755&quot;/&gt;&lt;path class=&quot;flow&quot; d=&quot;M1000 379 H1035&quot;/&gt;&lt;path class=&quot;flow&quot; d=&quot;M1035 372 C897 450 798 476 680 506&quot;/&gt;
+    &lt;path class=&quot;flow&quot; d=&quot;M130 568 L145 632&quot;/&gt;&lt;path class=&quot;flow&quot; d=&quot;M365 639 H430&quot;/&gt;&lt;path class=&quot;flow&quot; d=&quot;M680 639 H755&quot;/&gt;&lt;path class=&quot;flow&quot; d=&quot;M1000 566 H1035&quot;/&gt;&lt;path class=&quot;flow&quot; d=&quot;M1035 584 C907 624 801 642 680 657&quot;/&gt;
+    &lt;path class=&quot;flow&quot; d=&quot;M680 614 C842 493 990 446 1170 431&quot;/&gt;&lt;path class=&quot;flow&quot; d=&quot;M1170 451 C1016 481 861 555 680 660&quot;/&gt;
+    &lt;path class=&quot;flow&quot; d=&quot;M126 581 C136 665 137 747 145 798&quot;/&gt;&lt;path class=&quot;flow&quot; d=&quot;M365 801 H430&quot;/&gt;&lt;path class=&quot;flow&quot; d=&quot;M680 786 L755 680&quot;/&gt;&lt;path class=&quot;flow&quot; d=&quot;M680 820 L755 780&quot;/&gt;&lt;path class=&quot;flow&quot; d=&quot;M1000 694 H1035&quot;/&gt;&lt;path class=&quot;flow&quot; d=&quot;M1035 710 C910 755 803 794 680 833&quot;/&gt;
+    &lt;path class=&quot;flow&quot; d=&quot;M125 1108 L145 1090&quot;/&gt;&lt;path class=&quot;flow&quot; d=&quot;M365 1089 H430&quot;/&gt;&lt;path class=&quot;flow&quot; d=&quot;M680 1066 C720 915 734 359 755 250&quot;/&gt;&lt;path class=&quot;flow&quot; d=&quot;M680 1090 C724 1020 738 850 755 801&quot;/&gt;&lt;path class=&quot;flow&quot; d=&quot;M680 1121 C720 1160 736 1207 755 1225&quot;/&gt;&lt;path class=&quot;flow&quot; d=&quot;M1000 1060 H1035&quot;/&gt;
+    &lt;path class=&quot;flow&quot; d=&quot;M680 1258 H755&quot;/&gt;&lt;path class=&quot;flow&quot; d=&quot;M1000 1230 H1035&quot;/&gt;
+    &lt;path class=&quot;flow&quot; d=&quot;M1188 913 L1199 920&quot;/&gt;&lt;path class=&quot;flow&quot; d=&quot;M993 881 H965&quot;/&gt;&lt;path class=&quot;flow&quot; d=&quot;M850 840 C910 822 952 807 1000 790&quot;/&gt;&lt;path class=&quot;flow&quot; d=&quot;M1000 770 C961 814 928 837 920 840&quot;/&gt;
+
+    &lt;!-- 规范图例 --&gt;
+    &lt;circle class=&quot;unit&quot; cx=&quot;160&quot; cy=&quot;1405&quot; r=&quot;34&quot;/&gt;&lt;text class=&quot;label sub&quot; x=&quot;160&quot; y=&quot;1458&quot;&gt;业务处理单位&lt;/text&gt;
+    &lt;rect class=&quot;process&quot; x=&quot;310&quot; y=&quot;1371&quot; width=&quot;105&quot; height=&quot;68&quot;/&gt;&lt;text class=&quot;label sub&quot; x=&quot;362&quot; y=&quot;1458&quot;&gt;业务处理&lt;/text&gt;
+    &lt;path class=&quot;form&quot; d=&quot;M505 1371 H620 V1427 Q591 1415 562 1427 Q534 1439 505 1427 Z&quot;/&gt;&lt;text class=&quot;label sub&quot; x=&quot;562&quot; y=&quot;1458&quot;&gt;表格制作&lt;/text&gt;
+    &lt;path class=&quot;collect&quot; d=&quot;M735 1371 H850 V1439 H715 V1391 Z&quot;/&gt;&lt;text class=&quot;label sub&quot; x=&quot;782&quot; y=&quot;1458&quot;&gt;数据收集&lt;/text&gt;
+    &lt;path class=&quot;store&quot; d=&quot;M950 1380 H1060 M950 1380 V1430 M950 1430 H1060&quot;/&gt;&lt;text class=&quot;label sub&quot; x=&quot;1005&quot; y=&quot;1458&quot;&gt;存储&lt;/text&gt;
+    &lt;path class=&quot;flow&quot; d=&quot;M1120 1405 H1250&quot;/&gt;&lt;text class=&quot;label sub&quot; x=&quot;1185&quot; y=&quot;1458&quot;&gt;业务流向&lt;/text&gt;
+    &lt;text class=&quot;caption&quot; x=&quot;660&quot; y=&quot;1510&quot;&gt;图　桂林旅游系统变换流图（TFD）&lt;/text&gt;
+  &lt;/svg&gt;
+&lt;/div&gt;
+
+&lt;script src=&quot;https://unpkg.com/@floating-ui/core@1.7.3/dist/floating-ui.core.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;https://unpkg.com/@floating-ui/dom@1.7.4/dist/floating-ui.dom.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  if (window.FloatingUIDOM == null) {
+    return;
+  }
+  const { autoUpdate, computePosition, flip, offset, shift, size } =
+    window.FloatingUIDOM;
+  const tooltipPlacements = new Set([&quot;top&quot;, &quot;right&quot;, &quot;bottom&quot;, &quot;left&quot;]);
+  const tooltipId = `codex-visualization-tooltip-${
+    window.crypto?.randomUUID?.() ?? Date.now().toString(36)
+  }`;
+  const tooltipGap = 5;
+  const hoverDelay = 700;
+  const skipDelay = 300;
+  let activeTrigger = null;
+  let pendingTrigger = null;
+  let tooltip = null;
+  let openTimeout = null;
+  let autoUpdateCleanup = null;
+  let positionRequest = 0;
+  let skipDelayUntil = 0;
+
+  const getTrigger = (target) =&gt;
+    target?.nodeType === Node.ELEMENT_NODE
+      ? target.closest(&quot;[data-tooltip]&quot;)
+      : null;
+  const containsTarget = (trigger, target) =&gt;
+    target?.nodeType != null &amp;&amp; trigger.contains(target);
+  const getContent = (trigger) =&gt;
+    trigger.getAttribute(&quot;data-tooltip&quot;)?.trim() ?? &quot;&quot;;
+  const getPlacement = (trigger) =&gt; {
+    const placement = trigger.getAttribute(&quot;data-tooltip-placement&quot;);
+    return tooltipPlacements.has(placement) ? placement : &quot;top&quot;;
+  };
+  const getTooltip = () =&gt; {
+    if (tooltip == null) {
+      tooltip = document.createElement(&quot;div&quot;);
+      tooltip.id = tooltipId;
+      tooltip.className = &quot;tooltip&quot;;
+      tooltip.setAttribute(&quot;role&quot;, &quot;tooltip&quot;);
+    }
+    return tooltip;
+  };
+  const setDescribedBy = (trigger, described) =&gt; {
+    const ids = new Set(
+      (trigger.getAttribute(&quot;aria-describedby&quot;) ?? &quot;&quot;)
+        .split(/\s+/)
+        .filter(Boolean),
+    );
+    if (described) {
+      ids.add(tooltipId);
+    } else {
+      ids.delete(tooltipId);
+    }
+    if (ids.size === 0) {
+      trigger.removeAttribute(&quot;aria-describedby&quot;);
+    } else {
+      trigger.setAttribute(&quot;aria-describedby&quot;, [...ids].join(&quot; &quot;));
+    }
+  };
+  const clearOpenTimeout = () =&gt; {
+    if (openTimeout != null) {
+      window.clearTimeout(openTimeout);
+      openTimeout = null;
+    }
+    pendingTrigger = null;
+  };
+  const closeTooltip = (activateSkipDelay = true) =&gt; {
+    clearOpenTimeout();
+    positionRequest += 1;
+    autoUpdateCleanup?.();
+    autoUpdateCleanup = null;
+    if (activeTrigger == null) {
+      return;
+    }
+    setDescribedBy(activeTrigger, false);
+    activeTrigger = null;
+    tooltip?.remove();
+    if (activateSkipDelay) {
+      skipDelayUntil = Date.now() + skipDelay;
+    }
+  };
+  const updatePosition = (trigger, floating) =&gt; {
+    const request = ++positionRequest;
+    void computePosition(trigger, floating, {
+      middleware: [
+        offset(tooltipGap),
+        flip({ padding: tooltipGap }),
+        shift({ padding: tooltipGap }),
+        size({
+          padding: tooltipGap,
+          apply({ availableHeight, availableWidth, elements }) {
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-width&quot;,
+              `${Math.max(0, availableWidth)}px`,
+            );
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-height&quot;,
+              `${Math.max(0, availableHeight)}px`,
+            );
+          },
+        }),
+      ],
+      placement: getPlacement(trigger),
+      strategy: &quot;fixed&quot;,
+    })
+      .then(({ x, y }) =&gt; {
+        if (activeTrigger !== trigger || request !== positionRequest) {
+          return;
+        }
+        const scale = window.devicePixelRatio || 1;
+        floating.style.transform = `translate(${Math.round(x * scale) / scale}px, ${Math.round(y * scale) / scale}px)`;
+        floating.style.visibility = &quot;visible&quot;;
+      })
+      .catch(() =&gt; {
+        if (activeTrigger === trigger &amp;&amp; request === positionRequest) {
+          closeTooltip(false);
+        }
+      });
+  };
+  const openTooltip = (trigger) =&gt; {
+    const content = getContent(trigger);
+    if (!trigger.isConnected || content.length === 0) {
+      return;
+    }
+    clearOpenTimeout();
+    if (activeTrigger === trigger) {
+      return;
+    }
+    closeTooltip();
+    const floating = getTooltip();
+    floating.textContent = content;
+    floating.style.visibility = &quot;hidden&quot;;
+    floating.style.transform = &quot;translate(0, 0)&quot;;
+    document.body.appendChild(floating);
+    activeTrigger = trigger;
+    setDescribedBy(trigger, true);
+    autoUpdateCleanup = autoUpdate(trigger, floating, () =&gt; {
+      updatePosition(trigger, floating);
+    });
+  };
+  const requestOpen = (trigger, immediate = false) =&gt; {
+    if (
+      getContent(trigger).length === 0 ||
+      activeTrigger === trigger ||
+      pendingTrigger === trigger
+    ) {
+      return;
+    }
+    clearOpenTimeout();
+    pendingTrigger = trigger;
+    const delay =
+      immediate || activeTrigger != null || Date.now() &lt; skipDelayUntil
+        ? 0
+        : hoverDelay;
+    if (delay === 0) {
+      openTooltip(trigger);
+      return;
+    }
+    openTimeout = window.setTimeout(() =&gt; {
+      openTimeout = null;
+      pendingTrigger = null;
+      openTooltip(trigger);
+    }, delay);
+  };
+  const handlePointerOpen = (event) =&gt; {
+    if (event.pointerType === &quot;touch&quot;) {
+      return;
+    }
+    const trigger = getTrigger(event.target);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    requestOpen(trigger);
+  };
+  const handleLeave = (event) =&gt; {
+    const trigger = getTrigger(event.target);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handleFocusIn = (event) =&gt; {
+    const trigger = getTrigger(event.target);
+    if (trigger?.matches(&quot;:focus-visible&quot;)) {
+      requestOpen(trigger, true);
+    }
+  };
+  const handleKeyDown = (event) =&gt; {
+    if (event.key === &quot;Escape&quot;) {
+      closeTooltip();
+    }
+  };
+  const handleContextMenu = (event) =&gt; {
+    const trigger = getTrigger(event.target);
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const destroy = () =&gt; {
+    closeTooltip(false);
+    document.removeEventListener(&quot;pointerover&quot;, handlePointerOpen);
+    document.removeEventListener(&quot;pointerout&quot;, handleLeave);
+    document.removeEventListener(&quot;focusin&quot;, handleFocusIn);
+    document.removeEventListener(&quot;focusout&quot;, handleLeave);
+    document.removeEventListener(&quot;keydown&quot;, handleKeyDown);
+    document.removeEventListener(&quot;contextmenu&quot;, handleContextMenu);
+    tooltip = null;
+  };
+
+  document.addEventListener(&quot;pointerover&quot;, handlePointerOpen);
+  document.addEventListener(&quot;pointerout&quot;, handleLeave);
+  document.addEventListener(&quot;focusin&quot;, handleFocusIn);
+  document.addEventListener(&quot;focusout&quot;, handleLeave);
+  document.addEventListener(&quot;keydown&quot;, handleKeyDown);
+  document.addEventListener(&quot;contextmenu&quot;, handleContextMenu);
+  window.addEventListener(&quot;pagehide&quot;, destroy, { once: true });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-lucide&quot; async src=&quot;https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  const initialize = () =&gt; {
+    globalThis.lucide?.createIcons({ attrs: { width: 16, height: 16 } });
+  };
+  if (globalThis.lucide != null) {
+    initialize();
+    return;
+  }
+  document
+    .getElementById(&quot;codex-visualization-lucide&quot;)
+    ?.addEventListener(&quot;load&quot;, initialize, { once: true });
+})();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+</body>
+</html>

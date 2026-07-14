@@ -1,0 +1,3 @@
+package com.guilin.tourism.entity;
+import com.baomidou.mybatisplus.annotation.*; import lombok.Data; import java.math.BigDecimal; import java.time.*;
+@Data @TableName("hotel_order") public class HotelOrder { @TableId(type=IdType.AUTO) private Long id; private String orderNo; private Long userId; private Long planId; private Long merchantId; private Long hotelId; private Long roomId; private String hotelName; private String roomName; private String guestName; private String guestPhone; private LocalDate checkIn; private LocalDate checkOut; private Integer nights; private Integer quantity; private BigDecimal totalAmount; private String status; private LocalDateTime createTime; private LocalDateTime updateTime; }
