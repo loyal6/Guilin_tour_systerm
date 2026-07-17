@@ -53,6 +53,9 @@
                 >邮箱</el-radio-button
               ></el-radio-group
             >
+            <el-link v-if="role === 'user'" type="primary" @click="openReset"
+              >忘记密码？</el-link
+            >
           </div>
           <el-button
             type="primary"
@@ -99,7 +102,7 @@
           ><el-input v-model="regForm.nickname"
         /></el-form-item>
         <el-form-item label="邮箱" prop="email"
-          ><el-input v-model="regForm.email"
+          ><el-input v-model.trim="regForm.email"
         /></el-form-item>
         <el-form-item label="邮箱验证码" prop="emailCode"
           ><div class="code-row">
@@ -121,12 +124,85 @@
         ></span
       >
     </el-dialog>
+
+    <el-dialog
+      title="重置用户密码"
+      :visible.sync="showReset"
+      width="460px"
+      center
+      @closed="resetDialogClosed"
+    >
+      <el-form
+        :model="resetForm"
+        ref="resetForm"
+        :rules="resetRules"
+        label-position="top"
+      >
+        <el-form-item label="注册邮箱" prop="email">
+          <el-input v-model.trim="resetForm.email" placeholder="请输入账号绑定的邮箱" />
+        </el-form-item>
+        <el-form-item label="图形验证码" prop="captchaCode">
+          <div class="captcha-row">
+            <el-input
+              v-model.trim="resetForm.captchaCode"
+              maxlength="4"
+              placeholder="不区分大小写"
+              @keyup.enter.native="sendResetCode"
+            />
+            <button class="captcha-image" type="button" @click="loadResetCaptcha">
+              <img v-if="resetCaptchaImage" :src="resetCaptchaImage" alt="图形验证码" />
+              <span v-else>点击刷新</span>
+            </button>
+          </div>
+          <div class="captcha-tip">看不清？点击图片更换</div>
+        </el-form-item>
+        <el-form-item label="邮箱验证码" prop="emailCode">
+          <div class="code-row">
+            <el-input v-model.trim="resetForm.emailCode" maxlength="6" />
+            <el-button
+              :disabled="resetCountdown > 0"
+              :loading="resetCodeLoading"
+              @click="sendResetCode"
+              >{{ resetCountdown > 0 ? resetCountdown + "s 后重发" : "发送验证码" }}</el-button
+            >
+          </div>
+        </el-form-item>
+        <el-form-item label="新密码" prop="newPassword">
+          <el-input v-model="resetForm.newPassword" type="password" show-password placeholder="至少8位" />
+        </el-form-item>
+        <el-form-item label="确认新密码" prop="confirmPassword">
+          <el-input v-model="resetForm.confirmPassword" type="password" show-password />
+        </el-form-item>
+      </el-form>
+      <span slot="footer">
+        <el-button @click="showReset = false">取消</el-button>
+        <el-button type="primary" :loading="resetLoading" @click="handleReset">确认重置</el-button>
+      </span>
+    </el-dialog>
   </div>
 </template>
 
 <script>
 export default {
   data() {
+    const validateEmail = (rule, value, callback) => {
+      const email = String(value || "").trim();
+      if (!email) {
+        callback(new Error("请输入邮箱"));
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+        callback(new Error("请输入有效邮箱"));
+        return;
+      }
+      callback();
+    };
+    const validateResetConfirm = (rule, value, callback) => {
+      if (!value) callback(new Error("请再次输入新密码"));
+      else if (value !== this.resetForm.newPassword)
+        callback(new Error("两次输入的密码不一致"));
+      else callback();
+    };
     return {
       roles: [
         { value: "user", label: "用户", icon: "el-icon-user" },
@@ -141,6 +217,12 @@ export default {
       codeLoading: false,
       countdown: 0,
       timer: null,
+      showReset: false,
+      resetLoading: false,
+      resetCodeLoading: false,
+      resetCountdown: 0,
+      resetTimer: null,
+      resetCaptchaImage: "",
       form: { username: "", password: "" },
       regForm: {
         username: "",
@@ -149,6 +231,14 @@ export default {
         email: "",
         emailCode: "",
       },
+      resetForm: {
+        email: "",
+        captchaId: "",
+        captchaCode: "",
+        emailCode: "",
+        newPassword: "",
+        confirmPassword: "",
+      },
       rules: {
         username: [{ required: true, message: "请输入账号", trigger: "blur" }],
         password: [{ required: true, message: "请输入密码", trigger: "blur" }],
@@ -156,8 +246,33 @@ export default {
       regRules: {
         username: [{ required: true, message: "请输入用户名" }],
         password: [{ required: true, min: 8, message: "密码至少8位" }],
-        email: [{ required: true, type: "email", message: "请输入有效邮箱" }],
-        emailCode: [{ required: true, len: 6, message: "请输入6位验证码" }],
+        email: [{ validator: validateEmail, trigger: "blur" }],
+        emailCode: [
+          { required: true, message: "请输入6位验证码", trigger: "blur" },
+          { pattern: /^\d{6}$/, message: "验证码必须为6位数字", trigger: "blur" },
+        ],
+      },
+      resetRules: {
+        email: [{ validator: validateEmail, trigger: "blur" }],
+        captchaCode: [
+          { required: true, message: "请输入图形验证码", trigger: "blur" },
+          {
+            pattern: /^[A-Za-z0-9]{4}$/,
+            message: "图形验证码必须为4位字符",
+            trigger: "blur",
+          },
+        ],
+        emailCode: [
+          { required: true, message: "请输入邮箱验证码", trigger: "blur" },
+          { pattern: /^\d{6}$/, message: "邮箱验证码必须为6位数字" },
+        ],
+        newPassword: [
+          { required: true, message: "请输入新密码", trigger: "blur" },
+          { min: 8, max: 64, message: "密码长度必须在8到64位之间" },
+        ],
+        confirmPassword: [
+          { validator: validateResetConfirm, trigger: "blur" },
+        ],
       },
     };
   },
@@ -172,13 +287,50 @@ export default {
   },
   beforeDestroy() {
     clearInterval(this.timer);
+    clearInterval(this.resetTimer);
   },
   methods: {
     openRegister() {
       this.showRegister = true;
     },
+    async openReset() {
+      this.showReset = true;
+      await this.$nextTick();
+      if (this.$refs.resetForm) this.$refs.resetForm.clearValidate();
+      await this.loadResetCaptcha();
+    },
+    async loadResetCaptcha() {
+      try {
+        const res = await this.$http.get("/auth/password-reset/captcha");
+        this.resetForm.captchaId = res.data.captchaId;
+        this.resetCaptchaImage = res.data.image;
+        this.resetForm.captchaCode = "";
+      } catch (error) {
+        this.resetCaptchaImage = "";
+      }
+    },
+    resetDialogClosed() {
+      clearInterval(this.resetTimer);
+      this.resetCountdown = 0;
+      this.resetCaptchaImage = "";
+      Object.assign(this.resetForm, {
+        email: "",
+        captchaId: "",
+        captchaCode: "",
+        emailCode: "",
+        newPassword: "",
+        confirmPassword: "",
+      });
+    },
+    adminLoginUrl(role) {
+      const base = (process.env.VUE_APP_ADMIN_BASE_URL || "/admin/").replace(
+        /\/?$/,
+        "/"
+      );
+      return `${base}#/login?role=${encodeURIComponent(role)}`;
+    },
     goAdmin() {
-      window.location.href = "http://localhost:3001/admin/#/login?role=admin";
+      window.location.href = this.adminLoginUrl("admin");
     },
     async sendCode() {
       await this.$refs.regForm.validateField("email", async (err) => {
@@ -186,22 +338,51 @@ export default {
         this.codeLoading = true;
         try {
           await this.$http.post("/auth/email-code", {
-            email: this.regForm.email,
+            email: this.regForm.email.trim(),
           });
           this.$message.success("验证码已发送");
           this.countdown = 60;
           this.timer = setInterval(() => {
             if (--this.countdown <= 0) clearInterval(this.timer);
           }, 1000);
+        } catch (error) {
+          // 请求层已显示后端返回的安全错误信息，避免开发环境错误遮罩覆盖页面。
         } finally {
           this.codeLoading = false;
         }
       });
     },
+    sendResetCode() {
+      this.$refs.resetForm.validateField("email", (emailError) => {
+        if (emailError) return;
+        this.$refs.resetForm.validateField("captchaCode", async (captchaError) => {
+          if (captchaError) return;
+          this.resetCodeLoading = true;
+          try {
+            await this.$http.post("/auth/password-reset/email-code", {
+              email: this.resetForm.email.trim(),
+              captchaId: this.resetForm.captchaId,
+              captchaCode: this.resetForm.captchaCode.trim(),
+            });
+            this.$message.success("密码重置验证码已发送");
+            this.resetCountdown = 60;
+            clearInterval(this.resetTimer);
+            this.resetTimer = setInterval(() => {
+              if (--this.resetCountdown <= 0) clearInterval(this.resetTimer);
+            }, 1000);
+          } catch (error) {
+            // 请求层已统一显示错误；一次性图形验证码随后刷新。
+          } finally {
+            this.resetCodeLoading = false;
+            await this.loadResetCaptcha();
+          }
+        });
+      });
+    },
     async handleLogin() {
       await this.$refs.loginForm.validate();
       if (this.role === "merchant") {
-        window.location.href = "http://localhost:3001/admin/#/login?role=merchant";
+        window.location.href = this.adminLoginUrl("merchant");
         return;
       }
       if (this.role === "admin") {
@@ -238,6 +419,26 @@ export default {
         this.form.username = this.regForm.username;
       } finally {
         this.regLoading = false;
+      }
+    },
+    async handleReset() {
+      await this.$refs.resetForm.validate();
+      this.resetLoading = true;
+      try {
+        await this.$http.post("/auth/password-reset", {
+          email: this.resetForm.email.trim(),
+          emailCode: this.resetForm.emailCode.trim(),
+          newPassword: this.resetForm.newPassword,
+        });
+        this.$message.success("密码已重置，请使用新密码登录");
+        this.form.username = this.resetForm.email.trim();
+        this.form.password = "";
+        this.loginType = "email";
+        this.showReset = false;
+      } catch (error) {
+        // 请求层已统一显示后端返回信息。
+      } finally {
+        this.resetLoading = false;
       }
     },
   },
@@ -342,7 +543,8 @@ export default {
 }
 .form-row {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
   margin: -4px 0 16px;
 }
 .submit {
@@ -362,6 +564,34 @@ export default {
 }
 .code-row .el-input {
   flex: 1;
+}
+.captcha-row {
+  display: flex;
+  gap: 10px;
+}
+.captcha-row .el-input {
+  flex: 1;
+}
+.captcha-image {
+  width: 122px;
+  height: 42px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+  background: #f6f9ff;
+  color: #8a948f;
+  cursor: pointer;
+}
+.captcha-image img {
+  display: block;
+  width: 120px;
+  height: 42px;
+}
+.captcha-tip {
+  color: #909399;
+  font-size: 12px;
+  line-height: 20px;
 }
 @media (max-width: 850px) {
   .login-page {

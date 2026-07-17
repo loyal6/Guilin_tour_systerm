@@ -3,6 +3,7 @@ package com.guilin.tourism.interceptor;
 import com.alibaba.fastjson2.JSON;
 import com.guilin.tourism.common.Result;
 import com.guilin.tourism.util.JwtUtil;
+import com.guilin.tourism.service.SecurityAuditService;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 import org.springframework.web.servlet.HandlerInterceptor;
@@ -17,6 +18,9 @@ public class AuthInterceptor implements HandlerInterceptor {
     @Resource
     private JwtUtil jwtUtil;
 
+    @Resource
+    private SecurityAuditService auditService;
+
     @Override
     public boolean preHandle(HttpServletRequest request,
                              HttpServletResponse response,
@@ -27,6 +31,8 @@ public class AuthInterceptor implements HandlerInterceptor {
             token = token.substring(7);
         }
         if (!StringUtils.hasText(token) || !jwtUtil.validateToken(token)) {
+            auditService.record(request, "TOKEN_REJECTED", "HIGH", false, null,
+                    "受保护接口的令牌缺失或无效");
             response.setContentType("application/json;charset=utf-8");
             response.setStatus(401);
             PrintWriter pw = response.getWriter();

@@ -2,6 +2,7 @@ package com.guilin.tourism.config;
 
 import com.guilin.tourism.interceptor.AuthInterceptor;
 import com.guilin.tourism.interceptor.RoleGuardInterceptor;
+import com.guilin.tourism.interceptor.SecurityAuditInterceptor;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.*;
 import javax.annotation.Resource;
@@ -14,6 +15,9 @@ public class WebMvcConfig implements WebMvcConfigurer {
 
     @Resource
     private RoleGuardInterceptor roleGuardInterceptor;
+
+    @Resource
+    private SecurityAuditInterceptor securityAuditInterceptor;
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
@@ -34,6 +38,8 @@ public class WebMvcConfig implements WebMvcConfigurer {
                     "/doc.html", "/webjars/**", "/v2/api-docs/**"
                 );
         registry.addInterceptor(roleGuardInterceptor)
+                .addPathPatterns("/api/**");
+        registry.addInterceptor(securityAuditInterceptor)
                 .addPathPatterns("/api/**");
     }
 

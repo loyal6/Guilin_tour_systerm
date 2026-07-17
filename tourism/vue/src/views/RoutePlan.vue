@@ -224,7 +224,15 @@
           v-model="planTitle"
           size="mini"
           placeholder="给行程起个名字"
-        /><span>{{ waypoints.length }} 个地点</span>
+        /><div class="panel-summary">
+          <span>{{ waypoints.length }} 个地点</span>
+          <button
+            v-if="waypoints.length"
+            class="clear-plan-btn"
+            type="button"
+            @click="clearPlan"
+          >一键清除</button>
+        </div>
       </div>
       <div v-if="!waypoints.length" class="empty">
         <i class="el-icon-map-location" />
@@ -399,8 +407,10 @@
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { marked } from "marked";
+import { sanitizeHtml } from "@/utils/sanitize";
 import { mapGetters } from "vuex";
-const TK = process.env.VUE_APP_TIANDITU_TOKEN || "";
+// 优先使用构建时配置；未注入时再从后端运行时配置接口获取。
+const BUILD_TK = process.env.VUE_APP_TIANDITU_KEY || "";
 export default {
   computed: {
     ...mapGetters(["isLogin", "userInfo"]),
@@ -459,6 +469,8 @@ export default {
   data() {
     return {
       map: null,
+      mapKeyWarningShown: false,
+      tiandituKey: BUILD_TK,
       planMode: "ai",
       setupVisible: !this.$route.query.planId,
       planSetup: { destination: "桂林", timeMode: "flexible", startDate: "" },
@@ -581,6 +593,7 @@ export default {
   },
   async mounted() {
     localStorage.removeItem("guilin_route_draft");
+    await this.loadMapConfig();
     this.initMap();
     await this.loadPlaces();
     this.loadWeather();
@@ -621,6 +634,45 @@ export default {
       this.draftStorage().removeItem(this.draftKey);
       localStorage.removeItem("guilin_route_draft");
       sessionStorage.removeItem("guilin_route_draft_guest");
+    },
+    async clearPlan() {
+      try {
+        await this.$confirm("确定清除当前全部规划内容吗？此操作不会删除已保存的历史行程。", "清除规划", {
+          confirmButtonText: "确定清除",
+          cancelButtonText: "取消",
+          type: "warning",
+        });
+      } catch (error) {
+        return;
+      }
+      this.draftLocked = true;
+      this.polylines.forEach((line) => this.map && this.map.removeLayer(line));
+      this.polylines = [];
+      this.waypoints = [];
+      this.planTitle = "桂林发现之旅";
+      this.currentPlanId = null;
+      this.sessionId = null;
+      this.aiUsed = false;
+      this.input = "";
+      this.selected = null;
+      this.actionStartDate = "";
+      this.dateActionVisible = false;
+      this.setupVisible = true;
+      this.chatOpen = false;
+      this.messages = [{
+        role: "assistant",
+        content: "你好，我是小鲸鱼 AI 助手。告诉我旅行天数、偏好和同行人，我会规划路线并自动导入右侧面板。",
+      }];
+      this.clearDraft();
+      if (this.$route.query.planId || this.$route.query.new !== "1") {
+        await this.$router.replace("/route?new=1").catch(() => {});
+      }
+      if (this.map) this.map.setView([25.274, 110.296], 12);
+      this.$nextTick(() => {
+        this.clearDraft();
+        this.draftLocked = false;
+      });
+      this.$message.success("当前规划已清除");
     },
     persistDraft() {
       if (!this.map || this.draftLocked) return;
@@ -894,8 +946,17 @@ export default {
           image: ["img", "cia"],
           terrain: ["ter", "cta"],
         }[key],
-        u = `https://t{s}.tianditu.gov.cn/${cfg[0]}_w/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${cfg[0]}&STYLE=default&TILEMATRIXSET=w&FORMAT=tiles&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&tk=${TK}`;
+        u = `https://t{s}.tianditu.gov.cn/${cfg[0]}_w/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${cfg[0]}&STYLE=default&TILEMATRIXSET=w&FORMAT=tiles&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&tk=${encodeURIComponent(this.tiandituKey)}`;
       return [u, { subdomains: "01234567", maxZoom: 18 }];
+    },
+    async loadMapConfig() {
+      if (this.tiandituKey) return;
+      try {
+        const response = await this.$http.get("/map/config");
+        this.tiandituKey = String(response.data?.tiandituKey || "").trim();
+      } catch (error) {
+        this.tiandituKey = "";
+      }
     },
     initMap() {
       this.map = L.map("routeMap", {
@@ -909,9 +970,14 @@ export default {
       this.switchLayer("vector");
     },
     switchLayer(k) {
-      this.layer = k;
+      const effectiveLayer = !this.tiandituKey && k !== "osm" ? "osm" : k;
+      if (!this.tiandituKey && k !== "osm" && !this.mapKeyWarningShown) {
+        this.mapKeyWarningShown = true;
+        this.$message.warning("天地图配置未加载，已自动切换到简洁地图");
+      }
+      this.layer = effectiveLayer;
       if (this.base) this.map.removeLayer(this.base);
-      const [t, o] = this.tile(k);
+      const [t, o] = this.tile(effectiveLayer);
       this.base = L.tileLayer(t, o).addTo(this.map);
     },
     async loadPlaces() {
@@ -1029,7 +1095,7 @@ export default {
       return [lat - dLat, lon - dLon];
     },
     placeType(p) {
-      return ["town", "cave", "performance"].includes(p.category)
+      return ["town", "cave", "performance", "culture"].includes(p.category)
         ? "scenic"
         : p.category;
     },
@@ -1060,7 +1126,10 @@ export default {
         });
         const marker = L.marker([p.latitude, p.longitude], { icon })
           .addTo(this.map)
-          .on("click", () => {
+          .on("click", (event) => {
+            if (event && event.originalEvent) {
+              L.DomEvent.stopPropagation(event.originalEvent);
+            }
             this.selected = p;
             this.map.panTo([p.latitude, p.longitude]);
           });
@@ -1706,7 +1775,7 @@ export default {
       return slots[Math.min(Number(position || 0), slots.length - 1)];
     },
     render(x) {
-      return marked(x || "");
+      return sanitizeHtml(marked(x || ""));
     },
   },
 };
@@ -1916,6 +1985,20 @@ header span {
   width: 28px;
   height: 28px;
   cursor: pointer;
+}
+.panel-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+.panel-head .clear-plan-btn {
+  width: auto;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  color: #f56c6c;
+  background: #fef0f0;
 }
 .quick {
   display: grid;

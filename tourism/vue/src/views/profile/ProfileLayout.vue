@@ -13,6 +13,7 @@
           <el-menu-item index="/profile/orders">我的订单</el-menu-item>
           <el-menu-item index="/profile/trips">我的行程</el-menu-item>
           <el-menu-item index="/profile/schedules">我的日程</el-menu-item>
+          <el-menu-item index="/profile/reviews">我的评价</el-menu-item>
         </el-menu>
       </el-card>
     </div>

@@ -29,7 +29,7 @@ export default {
       password: [{ required: true, message: '请输入密码' }]
     }
   }},
-  created() { if (this.$route.query.role === 'merchant') { this.role = 'merchant' } },
+  created() { if (this.$route.query.role === 'merchant') { this.role='merchant'; this.form={username:'',password:''} } },
   methods: {
     async login() {
       await this.$refs.form.validate()

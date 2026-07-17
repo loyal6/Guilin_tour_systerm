@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.*;
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import java.util.*;
+import javax.validation.Valid;
+import com.guilin.tourism.util.InputSanitizer;
 
 @Api(tags = "路线规划接口")
 @RestController
@@ -27,7 +29,8 @@ public class RoutePlanController {
 
     @ApiOperation("AI智能规划路线（允许未登录访问）")
     @PostMapping("/ai-plan")
-    public Result<?> aiPlan(@RequestBody AiChatDTO dto, HttpServletRequest req) {
+    public Result<?> aiPlan(@Valid @RequestBody AiChatDTO dto, HttpServletRequest req) {
+        dto.setMessage(InputSanitizer.plainText(dto.getMessage(), "旅行需求", 2000));
         String sessionId = dto.getSessionId() != null ? dto.getSessionId() : UUID.randomUUID().toString();
         // userId 未登录时为 null，chat 接口允许 null
         Long userId = req.getAttribute("userId") != null ? (Long) req.getAttribute("userId") : null;
@@ -60,7 +63,8 @@ public class RoutePlanController {
 
     @ApiOperation("保存路线规划")
     @PostMapping("/save")
-    public Result<?> save(@RequestBody RoutePlanDTO dto, HttpServletRequest req) {
+    public Result<?> save(@Valid @RequestBody RoutePlanDTO dto, HttpServletRequest req) {
+        sanitizeRoute(dto);
         Long userId = (Long) req.getAttribute("userId");
         RoutePlan plan = new RoutePlan();
         plan.setUserId(userId);
@@ -86,7 +90,8 @@ public class RoutePlanController {
     }
 
     @PutMapping("/update")
-    public Result<?> update(@RequestBody RoutePlanDTO dto, @RequestParam Long id, HttpServletRequest req) {
+    public Result<?> update(@Valid @RequestBody RoutePlanDTO dto, @RequestParam Long id, HttpServletRequest req) {
+        sanitizeRoute(dto);
         Long userId=(Long)req.getAttribute("userId"); RoutePlan plan=routePlanMapper.selectById(id);
         if(plan==null||!userId.equals(plan.getUserId()))return Result.forbidden();
         plan.setTitle(dto.getTitle()); plan.setDescription(dto.getDescription());
@@ -141,6 +146,17 @@ public class RoutePlanController {
         if (spotName.contains("阳朔")) return "Yangshuo,CN";
         if (spotName.contains("龙脊") || spotName.contains("龙胜")) return "Longsheng,CN";
         return "Guilin,CN";
+    }
+
+    private void sanitizeRoute(RoutePlanDTO dto) {
+        dto.setTitle(InputSanitizer.plainText(dto.getTitle(), "行程名称", 100));
+        dto.setDescription(InputSanitizer.richText(dto.getDescription(), "行程描述", 2000));
+        if (dto.getWaypoints() == null) return;
+        for (RoutePlanDTO.WaypointDTO point : dto.getWaypoints()) {
+            point.setName(InputSanitizer.plainText(point.getName(), "地点名称", 100));
+            point.setNote(InputSanitizer.plainText(point.getNote(), "地点备注", 500));
+            point.setTravelAdvice(InputSanitizer.plainText(point.getTravelAdvice(), "交通建议", 500));
+        }
     }
 
     private List<Map<String, Object>> toMapList(Object value) {

@@ -20,7 +20,9 @@ service.interceptors.response.use(
     if (data.code === 200) return data
     if (data.code === 401) {
       store.commit('LOGOUT')
-      router.push('/login')
+      if (router.currentRoute.path !== '/login') {
+        router.replace('/login').catch(() => {})
+      }
       return Promise.reject(new Error('未登录'))
     }
     Message.error(data.message || '请求失败')

@@ -21,7 +21,8 @@
         <el-menu-item index="/tickets"><i class="el-icon-tickets"/><span slot="title">门票管理</span></el-menu-item>
         <el-menu-item index="/orders"><i class="el-icon-s-order"/><span slot="title">订单管理</span></el-menu-item>
         <el-menu-item index="/hotels"><i class="el-icon-office-building"/><span slot="title">住宿管理</span></el-menu-item>
-        <el-menu-item index="/banners"><i class="el-icon-picture"/><span slot="title">轮播图管理</span></el-menu-item></template>
+        <el-menu-item index="/banners"><i class="el-icon-picture"/><span slot="title">轮播图管理</span></el-menu-item>
+        <el-menu-item index="/security"><i class="el-icon-lock"/><span slot="title">安全中心</span></el-menu-item></template>
       </el-menu>
     </el-aside>
     <el-container>
@@ -47,7 +48,10 @@
 import { mapGetters } from 'vuex'
 export default {
   data() { return { collapsed: false } },
-  computed: { ...mapGetters(['admin']), isMerchant() { return this.admin && this.admin.role === 'merchant' } },
+  computed: {
+    ...mapGetters(['admin']),
+    isMerchant() { return this.admin && this.admin.role === 'merchant' }
+  },
   methods: {
     handleCmd(cmd) {
       if (cmd === 'logout') { this.$store.commit('LOGOUT'); this.$router.push('/login') }

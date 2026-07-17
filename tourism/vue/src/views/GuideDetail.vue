@@ -11,21 +11,66 @@
       <i class="el-icon-view"/> {{ guide.viewCount }} 次浏览 &nbsp;
       <i class="el-icon-time"/> {{ guide.createTime }}
     </div>
+    <el-button
+      :type="favorited ? 'warning' : 'primary'"
+      :icon="favorited ? 'el-icon-star-on' : 'el-icon-star-off'"
+      :loading="favoriteLoading"
+      class="favorite-button"
+      @click="toggleFavorite"
+    >{{ favorited ? '已收藏' : '收藏攻略' }} · {{ Number(guide.favoriteCount || 0) }}</el-button>
     <div class="markdown-body" v-html="renderedContent"/>
   </div>
 </template>
 
 <script>
 import { marked } from 'marked'
+import { sanitizeHtml } from '@/utils/sanitize'
+import { mapGetters } from 'vuex'
 export default {
-  data() { return { guide: null } },
+  data() { return { guide: null, favorited: false, favoriteLoading: false } },
+  computed: {
+    ...mapGetters(['isLogin']),
+    renderedContent() {
+      return this.guide?.content ? sanitizeHtml(marked(this.guide.content)) : ''
+    }
+  },
   async created() {
     const res = await this.$http.get('/guide/detail/' + this.$route.params.id)
     this.guide = res.data
+    if (this.isLogin) await this.loadFavoriteStatus()
   },
-  computed: {
-    renderedContent() {
-      return this.guide?.content ? marked(this.guide.content) : ''
+  methods: {
+    async loadFavoriteStatus() {
+      const res = await this.$http.get('/favorite/status', {
+        params: { targetId: this.guide.id, targetType: 'guide' }
+      })
+      this.favorited = !!res.data.favorited
+      this.guide.favoriteCount = Number(res.data.count || 0)
+    },
+    async toggleFavorite() {
+      if (!this.isLogin) {
+        return this.$router.push({ path: '/login', query: { redirect: this.$route.fullPath } })
+      }
+      this.favoriteLoading = true
+      try {
+        if (this.favorited) {
+          const res = await this.$http.delete('/favorite/target', {
+            params: { targetId: this.guide.id, targetType: 'guide' }
+          })
+          this.favorited = false
+          this.guide.favoriteCount = Number(res.data?.count || 0)
+          this.$message.success('已取消收藏')
+        } else {
+          await this.$http.post('/favorite/add', {
+            targetId: this.guide.id,
+            targetType: 'guide'
+          })
+          await this.loadFavoriteStatus()
+          this.$message.success('收藏成功')
+        }
+      } finally {
+        this.favoriteLoading = false
+      }
     }
   }
 }
@@ -38,4 +83,5 @@ export default {
 .markdown-body li{line-height:1.8;color:#555}
 .markdown-body strong{color:#2c3e50}
 .markdown-body code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-family:monospace}
+.favorite-button{margin:0 0 24px}
 </style>

@@ -4,18 +4,22 @@
       <div class="page-container header-inner">
         <div class="logo" @click="$router.push('/')">
           <el-icon class="el-icon-location-outline" style="color:#409EFF;font-size:20px;margin-right:6px"/>
-          <span>桂林旅游资源规划系统</span>
+          <span>{{ text.logo }}</span>
         </div>
         <nav class="nav-links">
-          <router-link to="/">首页</router-link>
-          <router-link to="/scenic">景点</router-link>
-          <router-link to="/guide">攻略</router-link>
-          <router-link to="/hotel">周边住宿</router-link>
-          <router-link to="/ticket">门票预订</router-link>
+          <router-link to="/">{{ text.home }}</router-link>
+          <router-link to="/scenic">{{ text.scenic }}</router-link>
+          <router-link to="/guide">{{ text.guide }}</router-link>
+          <router-link to="/hotel">{{ text.hotel }}</router-link>
+          <router-link to="/ticket">{{ text.ticket }}</router-link>
           <router-link to="/route">
-            <el-badge value="NEW" class="nav-badge">路线规划</el-badge>
+            <el-badge value="NEW" class="nav-badge">{{ text.route }}</el-badge>
           </router-link>
+          <router-link to="/faq">{{ text.faq }}</router-link>
         </nav>
+        <el-button class="language-switch" type="warning" size="mini" round @click="toggleLocale">
+          <i class="el-icon-s-flag" /> {{ locale === 'zh' ? 'EN' : '中文' }}
+        </el-button>
         <div class="user-area">
           <template v-if="isLogin">
             <el-dropdown @command="handleCmd">
@@ -25,16 +29,17 @@
                 <i class="el-icon-arrow-down" style="margin-left:4px"/>
               </span>
               <el-dropdown-menu slot="dropdown">
-                <el-dropdown-item command="profile">个人中心</el-dropdown-item>
-                <el-dropdown-item command="guides">我的攻略</el-dropdown-item>
-                <el-dropdown-item command="favorites">我的收藏</el-dropdown-item>
-                <el-dropdown-item command="orders">我的订单</el-dropdown-item>
-                <el-dropdown-item divided command="logout">退出登录</el-dropdown-item>
+                <el-dropdown-item command="profile">{{ text.profile }}</el-dropdown-item>
+                <el-dropdown-item command="guides">{{ text.myGuides }}</el-dropdown-item>
+                <el-dropdown-item command="favorites">{{ text.myFavorites }}</el-dropdown-item>
+                <el-dropdown-item command="reviews">{{ text.myReviews }}</el-dropdown-item>
+                <el-dropdown-item command="orders">{{ text.myOrders }}</el-dropdown-item>
+                <el-dropdown-item divided command="logout">{{ text.logout }}</el-dropdown-item>
               </el-dropdown-menu>
             </el-dropdown>
           </template>
           <template v-else>
-            <el-button size="small" @click="$router.push('/login')">登录/注册</el-button>
+            <el-button size="small" @click="$router.push('/login')">{{ text.login }}</el-button>
           </template>
         </div>
       </div>
@@ -42,15 +47,22 @@
     <main class="main-content">
       <router-view />
     </main>
-    <footer class="footer">© 2026 桂林旅游资源规划系统 | 版权所有</footer>
+    <footer class="footer">{{ text.footer }}</footer>
   </div>
 </template>
 
 <script>
 import { mapGetters } from 'vuex'
 export default {
-  computed: { ...mapGetters(['isLogin', 'userInfo']),
-    user() { return this.userInfo || {} }
+  computed: { ...mapGetters(['isLogin', 'userInfo', 'locale']),
+    user() { return this.userInfo || {} },
+    text() {
+      const messages = {
+        zh: { logo:'桂林旅游资源规划系统',home:'首页',scenic:'景点',guide:'攻略',hotel:'周边住宿',ticket:'门票预订',route:'路线规划',faq:'常见问题',profile:'个人中心',myGuides:'我的攻略',myFavorites:'我的收藏',myReviews:'我的评价',myOrders:'我的订单',logout:'退出登录',login:'登录/注册',footer:'© 2026 桂林旅游资源规划系统 | 版权所有' },
+        en: { logo:'Guilin Travel Planner',home:'Home',scenic:'Places',guide:'Guides',hotel:'Hotels',ticket:'Tickets',route:'Route Plan',faq:'FAQ',profile:'Profile',myGuides:'My Guides',myFavorites:'Favorites',myReviews:'Reviews',myOrders:'Orders',logout:'Sign Out',login:'Sign In',footer:'© 2026 Guilin Travel Planner | All rights reserved' }
+      }
+      return messages[this.locale]
+    }
   },
   methods: {
     handleCmd(cmd) {
@@ -58,7 +70,11 @@ export default {
       else if (cmd === 'profile') this.$router.push('/profile')
       else if (cmd === 'guides') this.$router.push('/profile/guides')
       else if (cmd === 'favorites') this.$router.push('/profile/favorites')
+      else if (cmd === 'reviews') this.$router.push('/profile/reviews')
       else if (cmd === 'orders') this.$router.push('/profile/orders')
+    },
+    toggleLocale() {
+      this.$store.commit('SET_LOCALE', this.locale === 'zh' ? 'en' : 'zh')
     }
   }
 }
@@ -87,6 +103,7 @@ export default {
   }
 }
 .nav-badge { line-height: normal; }
+.language-switch { font-weight: 700; box-shadow: 0 4px 12px rgba(230,162,60,.28); }
 .user-area { display: flex; align-items: center; }
 .user-btn  { display: flex; align-items: center; cursor: pointer; }
 .main-content { flex: 1; }

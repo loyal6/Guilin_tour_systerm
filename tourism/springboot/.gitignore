@@ -6,3 +6,6 @@ target/
 *.iml
 files/
 application-prod.yml
+application-local.yml
+application-local.yaml
+application-local.properties

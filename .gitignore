@@ -1,32 +1,56 @@
-# IDE and OS
-.idea/
-.vscode/
-*.iml
-.DS_Store
-Thumbs.db
-
-# Java / Maven
-**/target/
-*.class
-*.jar
-*.war
-*.log
-
-# Node / Vue
-**/node_modules/
-**/dist/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# Runtime uploads
-**/files/
-**/uploads/
-
-# Local secrets and environment files
+# Secrets and machine-local configuration
 .env
 .env.*
 !.env.example
 **/application-local.yml
-**/application-dev.yml
+**/application-local.yaml
+**/application-local.properties
 **/application-prod.yml
+**/application-prod.yaml
+**/application-prod.properties
+**/application-dev.yml
+**/application-dev.yaml
+**/application-dev.properties
+
+# Credentials and database exports
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.dump
+*.bak
+*.backup
+
+# Runtime data and logs
+*.log
+logs/
+**/logs/
+files/
+**/files/
+uploads/
+**/uploads/
+upload/
+**/upload/
+backups/
+**/backups/
+
+# Build output and dependencies
+node_modules/
+**/node_modules/
+target/
+**/target/
+dist/
+**/dist/
+build/
+**/build/
+
+# IDE and OS caches
+.idea/
+**/.idea/
+.vscode/
+**/.vscode/
+*.iml
+.DS_Store
+Thumbs.db

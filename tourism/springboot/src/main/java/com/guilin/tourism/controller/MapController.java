@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.beans.factory.annotation.Value;
 
 import javax.annotation.Resource;
 import java.io.ByteArrayOutputStream;
@@ -17,6 +18,7 @@ import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.concurrent.TimeUnit;
+import java.util.Collections;
 
 @RestController
 @RequestMapping("/api/map")
@@ -24,6 +26,19 @@ public class MapController {
 
     @Resource
     private MapPlaceMapper mapper;
+
+    @Value("${api.tianditu.key:}")
+    private String tiandituKey;
+
+    /**
+     * 天地图浏览器 Key 必须由前端请求使用，因此只返回该公开调用凭据。
+     * 生产环境仍需在天地图控制台配置域名白名单、接口权限和调用额度。
+     */
+    @GetMapping("/config")
+    public Result<?> mapConfig() {
+        return Result.success(Collections.singletonMap("tiandituKey",
+                tiandituKey == null ? "" : tiandituKey.trim()));
+    }
 
     @GetMapping("/places")
     public Result<?> places(@RequestParam(required = false) String keyword,

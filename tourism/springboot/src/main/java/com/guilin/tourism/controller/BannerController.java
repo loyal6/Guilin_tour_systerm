@@ -8,6 +8,7 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 import javax.annotation.Resource;
+import com.guilin.tourism.util.PageRequestUtil;
 
 @Api(tags = "BannerController")
 @RestController
@@ -20,6 +21,7 @@ public class BannerController {
     @GetMapping("/list")
     public Result<?> list(@RequestParam(defaultValue="1") Integer page,
                           @RequestParam(defaultValue="10") Integer size) {
+        PageRequestUtil.validate(page, size);
         return Result.success(mapper.selectPage(new Page<>(page, size), null));
     }
 

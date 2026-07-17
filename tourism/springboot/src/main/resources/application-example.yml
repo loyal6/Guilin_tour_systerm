@@ -1,0 +1,61 @@
+# Safe configuration example. Real values belong in environment variables, never in Git.
+server:
+  port: ${SERVER_PORT:8082}
+
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+    database: ${REDIS_DATABASE:0}
+    password: ${REDIS_PASSWORD:}
+  mail:
+    host: ${MAIL_HOST:smtp.qq.com}
+    port: ${MAIL_PORT:465}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          ssl:
+            enable: ${MAIL_SSL_ENABLE:true}
+          starttls:
+            enable: ${MAIL_STARTTLS_ENABLE:false}
+            required: ${MAIL_STARTTLS_REQUIRED:false}
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: ${JWT_EXPIRATION:86400000}
+
+security:
+  login:
+    max-attempts: ${LOGIN_MAX_ATTEMPTS:5}
+    lock-minutes: ${LOGIN_LOCK_MINUTES:5}
+  audit:
+    retention-days: ${AUDIT_RETENTION_DAYS:90}
+    cleanup-cron: ${AUDIT_CLEANUP_CRON:0 30 3 * * ?}
+
+backup:
+  database:
+    enabled: ${DB_BACKUP_ENABLED:false}
+    cron: ${DB_BACKUP_CRON:0 0 2 * * ?}
+    directory: ${DB_BACKUP_DIRECTORY:./backups}
+    retention-days: ${DB_BACKUP_RETENTION_DAYS:7}
+    timeout-minutes: ${DB_BACKUP_TIMEOUT_MINUTES:10}
+    mysqldump-path: ${MYSQLDUMP_PATH:mysqldump}
+
+api:
+  tianditu:
+    key: ${TIANDITU_API_KEY:}
+  weather:
+    key: ${OPENWEATHER_API_KEY:}
+  deepseek:
+    key: ${DEEPSEEK_API_KEY:}
+
+file:
+  upload-path: ${FILE_UPLOAD_PATH:./files/}

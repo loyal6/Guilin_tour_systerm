@@ -9,8 +9,7 @@
 ```
 tourism/
 ├── database/
-│   ├── guilin_tour_complete.sql # 统一建库脚本（16张表 + 110条地图资源）
-│   └── legacy_sql/              # 历史脚本，仅供追溯
+│   └── guilin_tourism.sql     # MySQL 建库脚本（13张表 + 桂林主题数据）
 ├── springboot/                # 后端工程（Maven / JDK 1.8）
 │   ├── pom.xml
 │   └── src/main/java/com/guilin/tourism/
@@ -62,33 +61,33 @@ tourism/
 
 ```sql
 -- 在 MySQL 客户端执行：
-source /path/to/tourism/database/guilin_tour_complete.sql
+source /path/to/tourism/database/guilin_tourism.sql
 ```
 
-或使用 Navicat / DBeaver 导入 `guilin_tour_complete.sql`
+或使用 Navicat / DBeaver 导入 `guilin_tourism.sql`
 
-### 第二步：配置 API Key
+已有 `guilin_tour` 运行库需要补充本版本文化场馆时，再执行：
 
-通过环境变量配置数据库、JWT、邮箱和第三方 API Key：
-
-```powershell
-$env:DB_USERNAME="root"
-$env:DB_PASSWORD="你的MySQL密码"
-$env:JWT_SECRET="至少32字节的随机字符串"
-$env:MAIL_USERNAME="你的邮箱"
-$env:MAIL_PASSWORD="邮箱授权码"
-$env:TIANDITU_API_KEY="天地图Key"
-$env:WEATHER_API_KEY="天气Key"
-$env:DEEPSEEK_API_KEY="DeepSeek Key"
-$env:VUE_APP_TIANDITU_TOKEN="天地图Key"
+```sql
+source /path/to/tourism/database/culture_places_20260715.sql
 ```
+
+该脚本可重复执行，新增桂林博物馆、桂林美术馆、桂林大剧院和桂海碑林博物馆，
+不会覆盖同名已有地点。
+
+### 第二步：配置环境变量
+
+参考仓库根目录 `.env.example` 和
+`springboot/src/main/resources/application-example.yml`，通过进程环境注入数据库、
+Redis、邮件、JWT 和第三方 API 配置。不要把真实值写回仓库。
+
+用户前端从 `VUE_APP_TIANDITU_KEY` 读取天地图 Key。浏览器端 Key 会公开，必须在
+天地图控制台设置生产域名白名单、接口权限和调用额度。
 
 > **获取方式：**
 > - 天地图：https://lbs.tianditu.gov.cn/ 注册账号 → 控制台 → 创建应用
 > - OpenWeatherMap：https://openweathermap.org/api 注册 → 免费套餐即可（当前天气+5日预报）
 > - DeepSeek：https://platform.deepseek.com/ 注册 → API Keys
-
-前端通过 `VUE_APP_TIANDITU_TOKEN` 读取天地图 Key，不需要把真实 Key 写进源码。
 
 ### 第三步：启动后端
 
@@ -99,7 +98,7 @@ mvn clean spring-boot:run
 # 接口文档：http://localhost:8082/doc.html
 ```
 
-> 数据库默认用户名为 `root`，密码通过环境变量 `DB_PASSWORD` 提供。
+> 仓库不提供数据库默认密码；必须设置 `DB_PASSWORD`，并使用最小权限数据库账号。
 
 ### 第四步：启动用户前台
 
@@ -121,13 +120,10 @@ npm run serve
 
 ---
 
-## 默认账号
+## 初始账号
 
-| 账号 | 密码 | 角色 |
-|------|------|------|
-| admin | AdminDemo2026 | 管理员 |
-| zhangsan / lisi / wangwu | UserDemo2026 | 普通用户 |
-| testshop / hotel_glbg | MerchantDemo2026 | 酒店商家 |
+仓库不预置公开固定口令。普通用户通过注册流程创建；管理员和商家账号应在部署后
+通过受控流程创建或审批，凭据不得写入 SQL、README 或日志。
 
 ---
 
@@ -212,11 +208,11 @@ A: 建议使用 Node.js 14.x 或 16.x，与原需求一致。切换版本：`nvm
 
 数据库已预置桂林主题测试数据：
 
-- **110 条地图资源**：32 个景点、31 家酒店、30 个餐饮点、14 个购物点、3 个交通枢纽
-- **32 个可订景点**：每个景点至少一个有效票种
-- **31 家可订酒店**：每家酒店独立商家账号并初始化两个房型
+- **10 个景点**：象鼻山、漓江、阳朔西街、龙脊梯田、叠彩山、银子岩溶洞、七星公园等
+- **6 家住宿**：漓江大瀑布饭店、阳朔糖舍酒店、漓江渔村客栈、龙脊梯田民宿等
+- **9 种门票**：各景点成人票/儿童票/学生票
 - **3 篇攻略**：漓江三日游、阳朔骑行、龙脊梯田深度游
 
 ---
 
-*© 2026 桂林旅游资源业务规划系统*
+*© 2026 G03-桂林旅游资源业务规划系统*

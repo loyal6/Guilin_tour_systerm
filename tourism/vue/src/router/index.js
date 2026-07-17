@@ -19,6 +19,7 @@ const routes = [
       { path: 'hotel/:id', name: 'HotelDetail', component: () => import('../views/HotelDetail.vue') },
       { path: 'ticket',  name: 'Ticket',  component: () => import('../views/Ticket.vue') },
       { path: 'route',   name: 'Route',   component: () => import('../views/RoutePlan.vue') },
+      { path: 'faq',     name: 'Faq',     component: () => import('../views/Faq.vue') },
       { path: 'route-plan', redirect: '/route' },
       {
         path: 'profile',
@@ -31,6 +32,7 @@ const routes = [
           { path: 'orders',  component: () => import('../views/profile/MyOrders.vue') }
           ,{ path: 'trips', component: () => import('../views/profile/MyTrips.vue') }
           ,{ path: 'schedules', component: () => import('../views/profile/MySchedules.vue') }
+          ,{ path: 'reviews', component: () => import('../views/profile/MyReviews.vue') }
         ]
       }
     ]

@@ -17,6 +17,7 @@
           <div class="guide-title">{{ g.title }}</div>
           <div class="guide-meta">
             <span style="color:#999;font-size:12px"><i class="el-icon-view"/> {{ g.viewCount }}</span>
+            <span style="color:#e6a23c;font-size:12px"><i class="el-icon-star-on"/> {{ Number(g.favoriteCount || 0) }}</span>
           </div>
         </div>
       </div>

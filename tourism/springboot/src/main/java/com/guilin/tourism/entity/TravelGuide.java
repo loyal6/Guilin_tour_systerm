@@ -12,6 +12,7 @@ public class TravelGuide {
     private String content;
     private Integer viewCount;
     private Integer status;
+    @TableField(exist = false) private Long favoriteCount;
     private LocalDateTime createTime;
     private LocalDateTime updateTime;
 }

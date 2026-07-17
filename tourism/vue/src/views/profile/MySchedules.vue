@@ -85,6 +85,20 @@
               <p v-if="x.travelAdvice" class="advice">
                 💡 {{ x.travelAdvice }}
               </p>
+              <div v-if="bookingKind(x)" class="booking-action">
+                <el-tag v-if="isScheduleBooked(x)" type="success" size="small">
+                  <i class="el-icon-success" /> 已预订
+                </el-tag>
+                <el-button
+                  v-else
+                  :type="bookingKind(x) === 'hotel' ? 'success' : 'primary'"
+                  size="mini"
+                  :icon="bookingKind(x) === 'hotel' ? 'el-icon-office-building' : 'el-icon-tickets'"
+                  @click="goScheduleBooking(x)"
+                >
+                  {{ bookingKind(x) === "hotel" ? "预订酒店" : "预订门票" }}
+                </el-button>
+              </div>
             </el-card>
           </el-timeline-item>
         </el-timeline>
@@ -227,6 +241,7 @@ export default {
       list: [],
       plans: [],
       bookings: [],
+      allBookings: [],
       places: [],
       visible: false,
       importVisible: false,
@@ -248,6 +263,7 @@ export default {
         transport: "交通出行",
         meal: "餐饮",
       },
+      loadVersion: 0,
     };
   },
   async created() {
@@ -257,25 +273,26 @@ export default {
   },
   methods: {
     async load() {
+      const loadVersion = ++this.loadVersion;
       const activePlanId = Number(this.$route.query.planId || 0) || null;
       const [s, p, t, h, places, hotelCatalog] = await Promise.all([
-        activePlanId
-          ? this.$http.get("/schedule/my-list", {
-              params: { planId: activePlanId },
-            })
-          : Promise.resolve({ data: [] }),
+        this.$http.get("/schedule/my-list", {
+          params: activePlanId ? { planId: activePlanId } : {},
+        }),
         this.$http.get("/route/my-list"),
         this.$http.get("/order/list", { params: { page: 1, size: 100 } }),
         this.$http.get("/hotel/my-orders"),
         this.$http.get("/map/places"),
         this.$http.get("/hotel/list", { params: { page: 1, size: 100 } }),
       ]);
+      if (loadVersion !== this.loadVersion) return;
       this.list = s.data || [];
       this.plans = p.data || [];
-      this.bookings = [
+      this.allBookings = [
         ...(t.data?.records || []).map((x) => ({ ...x, kind: "ticket" })),
         ...(h.data || []).map((x) => ({ ...x, kind: "hotel" })),
-      ].filter((item) =>
+      ].filter((item) => !["cancelled", "refunded"].includes(item.status));
+      this.bookings = this.allBookings.filter((item) =>
         ["paid", "confirmed", "completed"].includes(item.status)
       );
       const hotels = hotelCatalog.data?.records || [];
@@ -341,14 +358,22 @@ export default {
           : plan.waypoints || [];
       const waypoints = this.withHotelRecommendations(
         sourceWaypoints.map((item) => {
-          const matched = this.places.find(
-            (place) =>
-              (item.sourceId &&
-                Number(place.sourceId) === Number(item.sourceId)) ||
-              place.name === item.name ||
-              place.name.includes(item.name || "") ||
-              (item.name || "").includes(place.name)
+          const expectedType = item.placeType || "scenic";
+          const candidates = this.places.filter(
+            (place) => this.placeType(place) === expectedType
           );
+          const matched =
+            candidates.find((place) => place.name === item.name) ||
+            candidates.find(
+              (place) =>
+                item.sourceId &&
+                Number(place.sourceId) === Number(item.sourceId)
+            ) ||
+            candidates.find(
+              (place) =>
+                place.name.includes(item.name || "") ||
+                (item.name || "").includes(place.name)
+            );
           return matched
             ? {
                 ...item,
@@ -461,7 +486,7 @@ export default {
       }
     },
     placeType(place) {
-      return ["town", "cave", "performance"].includes(place.category)
+      return ["town", "cave", "performance", "culture"].includes(place.category)
         ? "scenic"
         : place.category;
     },
@@ -487,12 +512,18 @@ export default {
     },
     waypointCoordinates(item) {
       if (item.latitude && item.longitude) return item;
-      const matched = this.places.find(
-        (place) =>
+      const expectedType = item.placeType || "scenic";
+      const candidates = this.places.filter(
+        (place) => this.placeType(place) === expectedType
+      );
+      const matched =
+        candidates.find((place) => place.name === item.name) ||
+        candidates.find(
+          (place) =>
           place.name === item.name ||
           place.name.includes(item.name || "") ||
           (item.name || "").includes(place.name)
-      );
+        );
       return matched || item;
     },
     withHotelRecommendations(waypoints) {
@@ -570,6 +601,81 @@ export default {
           order.checkIn <= date &&
           date < order.checkOut
       );
+    },
+    bookingKind(item) {
+      if (item.scheduleType === "hotel") return "hotel";
+      if (item.scheduleType === "ticket") return "ticket";
+      if (!["activity"].includes(item.scheduleType)) return "";
+      const place = this.bookingPlace(item);
+      return place && this.placeType(place) === "scenic" ? "ticket" : "";
+    },
+    bookingPlace(item) {
+      const text = `${item.title || ""} ${item.location || ""}`;
+      const expectedType = item.scheduleType === "hotel" ? "hotel" : "scenic";
+      const candidates = this.places.filter(
+        (place) => this.placeType(place) === expectedType
+      );
+      return candidates
+        .filter(
+          (place) =>
+            text.includes(place.name) ||
+            (!!item.title && place.name.includes(item.title)) ||
+            (!!item.location && place.name.includes(item.location))
+        )
+        .sort((a, b) => b.name.length - a.name.length)[0];
+    },
+    scheduleBooking(item) {
+      const kind = this.bookingKind(item);
+      if (!kind) return null;
+      if (item.referenceId) {
+        const byReference = this.allBookings.find(
+          (order) => order.kind === kind && Number(order.id) === Number(item.referenceId)
+        );
+        if (byReference) return byReference;
+      }
+      const place = this.bookingPlace(item);
+      return this.allBookings.find((order) => {
+        if (order.kind !== kind) return false;
+        if (item.planId && order.planId && Number(order.planId) !== Number(item.planId)) return false;
+        if (kind === "hotel") {
+          const sameHotel =
+            (place && place.sourceId && Number(order.hotelId) === Number(place.sourceId)) ||
+            String(item.title || "").includes(order.hotelName || "") ||
+            String(item.location || "").includes(order.hotelName || "");
+          return sameHotel && (!item.scheduleDate || !order.checkIn ||
+            (order.checkIn <= item.scheduleDate && item.scheduleDate < order.checkOut));
+        }
+        return (
+          (place && place.sourceId && Number(order.spotId) === Number(place.sourceId)) ||
+          String(item.title || "").includes(order.ticketName || "") ||
+          String(order.ticketName || "").includes(item.title || "")
+        ) && (!item.scheduleDate || !order.visitDate || order.visitDate === item.scheduleDate);
+      }) || null;
+    },
+    isScheduleBooked(item) {
+      return !!this.scheduleBooking(item);
+    },
+    goScheduleBooking(item) {
+      const kind = this.bookingKind(item);
+      const place = this.bookingPlace(item);
+      const query = {
+        returnTo: this.$route.fullPath,
+        planId: item.planId || this.$route.query.planId || undefined,
+        fromPlan: "1",
+      };
+      if (kind === "hotel") {
+        query.checkIn = item.scheduleDate || "";
+        const hotelId = place && place.sourceId;
+        if (hotelId) this.$router.push({ path: `/hotel/${hotelId}`, query });
+        else this.$router.push({ path: "/hotel", query: { ...query, keyword: item.location || item.title || "" } });
+        return;
+      }
+      query.visitDate = item.scheduleDate || "";
+      const spotId = place && place.sourceId;
+      this.$router.push({
+        path: "/ticket",
+        query: spotId ? { ...query, spotId } : { ...query, keyword: item.location || item.title || "" },
+      });
     },
     transportPlan(items) {
       if (!items.length)
@@ -721,8 +827,14 @@ export default {
     },
     imagePlaceFor(item) {
       const text = `${item.title || ""} ${item.location || ""}`;
+      const expectedType = item.scheduleType === "hotel" ? "hotel" :
+        ["activity", "ticket"].includes(item.scheduleType) ? "scenic" : null;
       return this.places
-        .filter((place) => place.cover && text.includes(place.name))
+        .filter((place) =>
+          place.cover &&
+          (!expectedType || this.placeType(place) === expectedType) &&
+          text.includes(place.name)
+        )
         .sort((a, b) => b.name.length - a.name.length)[0];
     },
     scheduleImageUrl(item) {
@@ -1026,6 +1138,14 @@ export default {
   background: #f0f8f5;
   padding: 9px;
   border-radius: 6px;
+}
+.booking-action {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed #dfe7f3;
 }
 .danger {
   color: #f56c6c;

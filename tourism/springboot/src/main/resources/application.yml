@@ -1,28 +1,41 @@
 server:
-  port: 8082
+  port: ${SERVER_PORT:8082}
 
 spring:
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:local}
+  config:
+    import: optional:classpath:application-local.yml
   application:
     name: guilin-tourism
   datasource:
-    url: ${DB_URL:jdbc:mysql://localhost:3306/guilin_tour?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai}
-    username: ${DB_USERNAME:root}
+    url: ${DB_URL:jdbc:mysql://localhost:3306/guilin_tour?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false}
+    username: ${DB_USERNAME:}
     password: ${DB_PASSWORD:}
     driver-class-name: com.mysql.cj.jdbc.Driver
   redis:
-    host: localhost
-    port: 6379
-    database: 0
-    # password: your_redis_password  # 如有密码取消注释
-    timeout: 3000ms
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+    database: ${REDIS_DATABASE:0}
+    password: ${REDIS_PASSWORD:}
+    timeout: ${REDIS_TIMEOUT:3000ms}
   mail:
-    host: smtp.qq.com
-    port: 465
+    host: ${MAIL_HOST:smtp.qq.com}
+    port: ${MAIL_PORT:465}
     username: ${MAIL_USERNAME:}
     password: ${MAIL_PASSWORD:}
     properties:
-      mail.smtp.auth: true
-      mail.smtp.ssl.enable: true
+      mail:
+        smtp:
+          auth: true
+          connectiontimeout: ${MAIL_CONNECTION_TIMEOUT:10000}
+          timeout: ${MAIL_READ_TIMEOUT:10000}
+          writetimeout: ${MAIL_WRITE_TIMEOUT:10000}
+          ssl:
+            enable: ${MAIL_SSL_ENABLE:true}
+          starttls:
+            enable: ${MAIL_STARTTLS_ENABLE:false}
+            required: ${MAIL_STARTTLS_REQUIRED:false}
   jackson:
     date-format: yyyy-MM-dd HH:mm:ss
     time-zone: Asia/Shanghai
@@ -35,33 +48,42 @@ mybatis-plus:
   global-config:
     db-config:
       id-type: auto
-      # 逻辑删除已关闭（实体类无 deleted 字段）
-      # logic-delete-field: deleted
 
-# JWT 配置
 jwt:
-  secret: ${JWT_SECRET:change-me-to-a-random-secret-at-least-32-bytes}
-  expiration: 86400000   # 24小时(ms)
+  secret: ${JWT_SECRET:}
+  expiration: ${JWT_EXPIRATION:86400000}
 
-# 第三方 API Key 配置（请在此处填写您的 Key）
+security:
+  login:
+    max-attempts: ${LOGIN_MAX_ATTEMPTS:5}
+    lock-minutes: ${LOGIN_LOCK_MINUTES:5}
+  audit:
+    retention-days: ${AUDIT_RETENTION_DAYS:90}
+    cleanup-cron: ${AUDIT_CLEANUP_CRON:0 30 3 * * ?}
+
+backup:
+  database:
+    enabled: ${DB_BACKUP_ENABLED:false}
+    cron: ${DB_BACKUP_CRON:0 0 2 * * ?}
+    directory: ${DB_BACKUP_DIRECTORY:./backups}
+    retention-days: ${DB_BACKUP_RETENTION_DAYS:7}
+    timeout-minutes: ${DB_BACKUP_TIMEOUT_MINUTES:10}
+    mysqldump-path: ${MYSQLDUMP_PATH:mysqldump}
+
 api:
-  # 天地图 API Key: https://lbs.tianditu.gov.cn/ 注册申请
   tianditu:
     key: ${TIANDITU_API_KEY:}
-  # OpenWeatherMap API Key: https://openweathermap.org/api 注册申请(免费)
   weather:
-    key: ${WEATHER_API_KEY:}
-    base-url: https://api.openweathermap.org/data/2.5
-  # DeepSeek API Key: https://platform.deepseek.com/ 申请
+    key: ${OPENWEATHER_API_KEY:}
+    base-url: ${WEATHER_BASE_URL:https://api.openweathermap.org/data/2.5}
   deepseek:
     key: ${DEEPSEEK_API_KEY:}
-    base-url: https://api.deepseek.com/v1
-    model: deepseek-chat
+    base-url: ${DEEPSEEK_BASE_URL:https://api.deepseek.com/v1}
+    model: ${DEEPSEEK_MODEL:deepseek-chat}
 
-# 文件上传
 file:
-  upload-path: ./files/
-  access-path: /files/
+  upload-path: ${FILE_UPLOAD_PATH:./files/}
+  access-path: ${FILE_ACCESS_PATH:/files/}
 
 knife4j:
   enable: true

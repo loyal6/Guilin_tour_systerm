@@ -4,6 +4,8 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.guilin.tourism.common.Result;
 import com.guilin.tourism.entity.TravelGuide;
 import com.guilin.tourism.mapper.TravelGuideMapper;
+import com.guilin.tourism.mapper.FavoriteMapper;
+import com.guilin.tourism.entity.Favorite;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
@@ -20,19 +22,31 @@ public class GuideController {
 
     @Resource private TravelGuideMapper mapper;
     @Resource private JdbcTemplate jdbc;
+    @Resource private FavoriteMapper favoriteMapper;
 
     @ApiOperation("列表(分页)")
     @GetMapping("/list")
     public Result<?> list(@RequestParam(defaultValue="1") Integer page,
-                          @RequestParam(defaultValue="10") Integer size) {
-        return Result.success(mapper.selectPage(new Page<>(page, size), null));
+                          @RequestParam(defaultValue="10") Integer size,
+                          @RequestParam(required=false) String keyword) {
+        LambdaQueryWrapper<TravelGuide> query = new LambdaQueryWrapper<TravelGuide>()
+                .eq(TravelGuide::getStatus, 1)
+                .and(keyword != null && !keyword.trim().isEmpty(), q -> q
+                        .like(TravelGuide::getTitle, keyword.trim())
+                        .or().like(TravelGuide::getContent, keyword.trim()))
+                .orderByDesc(TravelGuide::getCreateTime);
+        Page<TravelGuide> result = mapper.selectPage(new Page<>(page, size), query);
+        result.getRecords().forEach(this::fillFavoriteCount);
+        return Result.success(result);
     }
 
     @ApiOperation("详情")
     @GetMapping("/detail/{id}")
     public Result<?> detail(@PathVariable Long id) {
         jdbc.update("update travel_guide set view_count=coalesce(view_count,?)+1 where id=?",ThreadLocalRandom.current().nextInt(1000,2501),id);
-        return Result.success(mapper.selectById(id));
+        TravelGuide guide = mapper.selectById(id);
+        if (guide != null) fillFavoriteCount(guide);
+        return Result.success(guide);
     }
 
     @GetMapping("/my-list")
@@ -61,5 +75,12 @@ public class GuideController {
         TravelGuide old=mapper.selectById(id); Long uid=(Long)request.getAttribute("userId"); String role=(String)request.getAttribute("role");
         if(old==null||(!"admin".equals(role)&&!uid.equals(old.getUserId())))return Result.forbidden();
         mapper.deleteById(id); return Result.success();
+    }
+
+    private void fillFavoriteCount(TravelGuide guide) {
+        guide.setFavoriteCount(favoriteMapper.selectCount(
+                new LambdaQueryWrapper<Favorite>()
+                        .eq(Favorite::getTargetType, "guide")
+                        .eq(Favorite::getTargetId, guide.getId())));
     }
 }
