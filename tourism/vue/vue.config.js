@@ -1,4 +1,5 @@
 const { defineConfig } = require('@vue/cli-service')
+const apiTarget = process.env.VUE_APP_API_TARGET || 'http://localhost:8082'
 
 module.exports = defineConfig({
   transpileDependencies: true,
@@ -20,11 +21,11 @@ module.exports = defineConfig({
         ws: true
       },
       '/api': {
-        target: 'http://localhost:8082',
+        target: apiTarget,
         changeOrigin: true
       },
       '/files': {
-        target: 'http://localhost:8082',
+        target: apiTarget,
         changeOrigin: true
       }
     }

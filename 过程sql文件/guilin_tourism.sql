@@ -234,12 +234,8 @@ CREATE TABLE `ai_chat` (
 -- 初始化数据
 -- ============================================================
 
--- 管理员账号 (密码: admin123, BCrypt)
-INSERT INTO `user` (`username`,`password`,`email`,`nickname`,`role`,`avatar`) VALUES
-('admin','$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EH','admin@guilin.com','系统管理员','admin','https://api.dicebear.com/7.x/avataaars/svg?seed=admin'),
-('zhangsan','$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EH','zhangsan@qq.com','张三','user','https://api.dicebear.com/7.x/avataaars/svg?seed=zhangsan'),
-('lisi','$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EH','lisi@qq.com','李四','user','https://api.dicebear.com/7.x/avataaars/svg?seed=lisi'),
-('wangwu','$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EH','wangwu@qq.com','王五','user','https://api.dicebear.com/7.x/avataaars/svg?seed=wangwu');
+-- 不预置公开的固定口令账号。首次部署后应通过受控流程创建管理员，
+-- 普通用户通过注册流程创建；管理员凭据不得写入 SQL 或文档。
 
 -- 分类
 INSERT INTO `category` (`name`,`icon`,`sort`) VALUES
