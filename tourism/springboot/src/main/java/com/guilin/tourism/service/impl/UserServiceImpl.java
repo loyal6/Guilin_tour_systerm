@@ -50,9 +50,9 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
     @Override
     public User register(RegisterDTO dto) {
-        if (getByUsername(dto.getUsername()) != null) throw new RuntimeException("用户名已存在");
+        if (getByUsername(dto.getUsername()) != null) throw new BusinessException(409, "用户名已存在，请更换用户名");
         if (getOne(new LambdaQueryWrapper<User>().eq(User::getEmail, dto.getEmail())) != null)
-            throw new RuntimeException("该邮箱已注册");
+            throw new BusinessException(409, "该邮箱已注册，请直接登录或找回密码");
         User user = new User();
         user.setUsername(InputSanitizer.plainText(dto.getUsername(), "用户名", 30));
         user.setPassword(PasswordUtil.encode(dto.getPassword()));
@@ -63,6 +63,8 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         user.setRole("merchant".equals(dto.getRole()) ? "merchant" : "user");
         user.setStatus(1);
         user.setAvatar("https://api.dicebear.com/7.x/avataaars/svg?seed=" + dto.getUsername());
+        // Reject duplicate accounts before consuming the one-time email code.
+        emailCodeService.verify(dto.getEmail(), dto.getEmailCode());
         save(user);
         user.setPassword(null);
         return user;

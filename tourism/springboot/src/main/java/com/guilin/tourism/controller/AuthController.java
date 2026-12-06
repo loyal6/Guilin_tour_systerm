@@ -60,7 +60,6 @@ public class AuthController {
     @ApiOperation("用户注册")
     @PostMapping("/register")
     public Result<?> register(@Valid @RequestBody RegisterDTO dto) {
-        emailCodeService.verify(dto.getEmail(), dto.getEmailCode());
         return Result.success(userService.register(dto));
     }
 
