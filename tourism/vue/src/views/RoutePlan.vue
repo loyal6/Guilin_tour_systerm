@@ -1,7 +1,7 @@
 <template>
   <div class="map-page">
     <header>
-      <b><i class="el-icon-location-outline" /> 桂林旅游地图</b>
+      <b><i class="el-icon-location-outline" /> 桂林旅游地图</b><router-link to="/route-prototype" style="font-size:12px;color:#dec47e;white-space:nowrap">体验同行规划 ↗</router-link>
       <div class="layer-switch">
         <button
           v-for="x in layers"

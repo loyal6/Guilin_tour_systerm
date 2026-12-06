@@ -18,6 +18,8 @@ const routes = [
       { path: 'hotel',   name: 'Hotel',   component: () => import('../views/Hotel.vue') },
       { path: 'hotel/:id', name: 'HotelDetail', component: () => import('../views/HotelDetail.vue') },
       { path: 'ticket',  name: 'Ticket',  component: () => import('../views/Ticket.vue') },
+      { path: 'trip-room', name: 'TripCollaboration', component: () => import('../views/TripCollaboration.vue') },
+      { path: 'route-prototype', name: 'TripPrototype', component: () => import('../views/TripPrototype.vue') },
       { path: 'route',   name: 'Route',   component: () => import('../views/RoutePlan.vue') },
       { path: 'faq',     name: 'Faq',     component: () => import('../views/Faq.vue') },
       { path: 'route-plan', redirect: '/route' },

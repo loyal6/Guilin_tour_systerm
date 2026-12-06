@@ -12,7 +12,7 @@
           <router-link to="/guide">{{ text.guide }}</router-link>
           <router-link to="/hotel">{{ text.hotel }}</router-link>
           <router-link to="/ticket">{{ text.ticket }}</router-link>
-          <router-link to="/route">
+          <router-link to="/route" :class="{ 'router-link-exact-active': ['TripPrototype', 'TripCollaboration'].includes($route.name) }">
             <el-badge value="NEW" class="nav-badge">{{ text.route }}</el-badge>
           </router-link>
           <router-link to="/faq">{{ text.faq }}</router-link>
@@ -47,7 +47,7 @@
     <main class="main-content">
       <router-view />
     </main>
-    <footer class="footer">{{ text.footer }}</footer>
+    <footer v-if="$route.name !== 'TripCollaboration'" class="footer">{{ text.footer }}</footer>
   </div>
 </template>
 
